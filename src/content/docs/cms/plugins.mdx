@@ -17,7 +17,7 @@ All seven are off until an owner activates them.
 
 | Plugin | What it does |
 |---|---|
-| **SEO** | A title and description per entry, a check of each entry, whether a page is listed by search engines, the site's share image, and its Google Search Console and Bing codes. |
+| **SEO** | A title and description per entry, a check of each entry, whether a page is listed by search engines, the site's share image, and its Google Search Console and Bing codes. With Google connected under Analytics, how each page does in Google Search, tips, and the pages worth working on: see below. |
 | **Analytics** | The Google Analytics measurement ID, the Tag Manager container and cookie consent, for every page at once with no deploy. The site's layout writes its tags with the ids `pageHead` hands it. Connected to Google, it also shows visitors and search traffic from Google Analytics and Search Console on Home and in an Analytics screen: see below. |
 | **Redirects** | Old addresses and where their pages are now. A move takes over only an address that has no page. |
 | **Webhooks** | Posts what happens (a form sent, a contact or deal changed, a page published) to addresses an owner lists, signed when a signing secret is saved. |
@@ -42,6 +42,23 @@ With the Analytics plugin on, an owner connects Google once, and then everyone w
 The site signs in to Google with an OAuth client of its own, made in the owner's own Google Cloud project. It reads
 reports and nothing else (`analytics.readonly` and `webmasters.readonly`), keeps the client secret and Google's token
 sealed with the site's secret, and asks Google again at most every 15 minutes. It came after `0.1.0-beta.29`.
+
+### Google Search in the SEO plugin
+
+With the SEO plugin on as well, it uses the same connection. Nobody connects Google twice.
+
+- **Beside each entry with a page:** a Google Search panel with clicks, times shown, click-through rate and average
+  place for 7, 28 or 90 days beside the period before, clicks a day, the searches the page is found by, and tips:
+  shown often but clicked rarely for its place, searched words its title lacks, almost on page one, losing clicks.
+- **Under SEO, Google Search:** what is worth working on across the site. Pages clicked rarely for their place
+  (rewrite their search title and description), pages at places 5 to 15 (one push from the top of page one), pages
+  losing clicks, and searches the site shows up for far down that no page answers, as ideas for new content.
+- **For agents:** `seo_search_opportunities`, `seo_entry_search` and `seo_suggest_search_text`. An agent's suggested
+  title and description change nothing on the site: they wait beside the entry, under Search preview, until a
+  person presses **Use it** and saves, or **Put away**.
+
+A tip compares a page with how often results at its place are usually clicked, from public studies of Google's
+results. It is a nudge, not a promise. Search Console counts the last two days late.
 
 ### Connecting Google
 
@@ -133,6 +150,8 @@ cannot start is switched off and listed under Plugins with the reason. It never 
 | `cms.pages.redirect(rule)` | Send a visitor from an address that has no page to a path on the site or an `https` address. |
 | `cms.fields.register(type)` | Add a kind of field. |
 | `cms.net.isPublic(host)` | Whether a host's name leads only to public addresses. |
+| `cms.plugins.read(actor, plugin, path, query)`, `cms.plugins.isOn(plugin)` | Read another running plugin's `GET` address as `actor` (whoever asked, or the plugin's own `cms.actor`), with that address's rules. A plugin that is off answers as not there. The SEO plugin reads Search Console this way: `cms.plugins.read(actor, 'analytics', '/search', { view: 'pages', days: '28' })`. |
+| `cms.tools.add(tool)` | Give AI agents a tool, listed by the site's MCP server as `<plugin>_<name>` while the plugin runs. See below. |
 | `cms.schema`, `cms.content` | The same services the editor uses, as the plugin, with only the permissions it declared. |
 
 ### Permissions
@@ -188,6 +207,34 @@ tell.
 What a task carries may be personal data. Give it a label that says where it goes, never what or who. Send only to
 public `https` addresses, and ask `cms.net.isPublic(host)` before sending to an address a person typed.
 </Aside>
+
+## Tools for agents
+
+A plugin can give the agents that work on the site a tool of its own, beside the CMS's own tools at
+`/api/cms/mcp`:
+
+```ts
+cms.tools.add({
+  name: 'reading_time',           // listed as reading_time_reading_time for a plugin called reading-time
+  title: 'Reading time',
+  description: 'How long an entry takes to read, in minutes.',
+  input: { id: { type: 'string', description: "The entry's id.", required: true } },
+  readOnly: true,
+  run: async (input, { actor }) => {
+    const entry = await cms.content.get(actor, String(input.id));
+    return { minutes: Math.ceil(JSON.stringify(entry.data).split(' ').length / 220) };
+  },
+});
+```
+
+- `input` names each value with a `type` (`string`, `number` or `boolean`), a `description` and, where it fits,
+  `required`, `choices`, `min`, `max` or `maxLength`. What an agent sends is checked against it first, and
+  anything else is refused by name.
+- `requires` is what the agent's token must hold (reading content, unless it says otherwise). A tool is listed
+  only to a token that holds it.
+- `run` is called as the agent: pass `actor` to a service. A refusal (`ValidationError`, `ConflictError`) keeps
+  its words; anything else is the plugin's fault, noted under Plugins.
+- A tool that would change what visitors see is better as a suggestion a person uses, as the SEO plugin's is.
 
 ## Adding to the editor
 
