@@ -32,10 +32,12 @@ Experimental means tested, but not yet tried against the real service.
 With the Analytics plugin on, an owner connects Google once, and then everyone who signs in sees:
 
 - **On Home:** visitors, page views, clicks from search and how often the site was shown in search, for the last
-  28 days beside the 28 before, with visitors a day as a line.
-- **Under Plugins, Analytics:** 7, 28 or 90 days of visitors, visits, page views and time on the site, visitors a
-  day, top pages, channels and sources; then clicks, impressions, click-through rate and average position from
-  Search Console, clicks a day, top searches and top pages in search.
+  28 days beside the 28 before, each with a green or red badge for how it moved, and visitors a day as a chart you
+  can point at; then cards for the top pages, where visitors come from, the top searches and countries.
+- **Analytics, in the sidebar under Home:** 7, 28 or 90 days of visitors, visits, page views and time on the site,
+  visitors a day, top pages (each with its title, and `/premium` and `/premium/` counted as one), where visitors come
+  from as a ring and by source, countries and devices; then clicks, impressions, click-through rate and average
+  position from Search Console, clicks a day, top searches you can sort by any column, and top pages in search.
 
 The site signs in to Google with an OAuth client of its own, made in the owner's own Google Cloud project. It reads
 reports and nothing else (`analytics.readonly` and `webmasters.readonly`), keeps the client secret and Google's token
@@ -43,7 +45,7 @@ sealed with the site's secret, and asks Google again at most every 15 minutes. I
 
 ### Connecting Google
 
-Open **Plugins**, switch **Analytics** on, then open **Analytics** in the Plugins menu. The screen shows these steps
+Open **Plugins**, switch **Analytics** on, then open **Analytics** in the sidebar, under Home. The screen shows these steps
 with the address to paste in step 5.
 
 1. **Open Google Cloud.** Go to [console.cloud.google.com](https://console.cloud.google.com) and sign in. At the
@@ -217,6 +219,16 @@ export default function publishLog({ React, ui, client, register }) {
 - `register.screen` adds a screen to the sidebar, `register.entryPanel` a panel on an entry,
   `register.homeCard` a card on Home under the figures at the top (it draws its own `ui.Card`, or `null` when it
   has nothing for the person signed in), and `register.control` the control for a kind of field.
+- A screen is listed under Plugins. One people open every day can say `place: 'main'` to be listed under Home
+  instead, with an icon by its [Lucide](https://lucide.dev/icons) name (`icon: 'chart-line'`) from the set the editor
+  carries (the same as a block's); like everything a plugin adds, it is there only while the plugin is on. A Home
+  card is the whole width, or says `size: 'half'`: half cards that follow each other sit two to a row. Both came
+  after `0.1.0-beta.30`.
+
+  ```js
+  register.screen({ id: 'overview', label: 'Analytics', place: 'main', icon: 'chart-line', Component: Overview });
+  register.homeCard({ id: 'top-pages', size: 'half', Component: TopPages });
+  ```
 - `links.screen(id)` is the address of one of the plugin's own screens, and `links.entry(type, id)` an entry's.
 - A panel shows on every entry unless it says where. `types` names the content types it shows on, by key, and
   `pagesOnly: true` keeps it to entries that have a page of their own on the site (their type has an address
@@ -228,7 +240,9 @@ export default function publishLog({ React, ui, client, register }) {
   ```
 - `client` reaches only the plugin's own addresses.
 - `ui` holds the parts a plugin may build from, such as `Button`, `Card`, `Table`, `Stack`, `Text`, `EmptyState`,
-  `Stat`, `BarChart` and `TrendChart`.
+  `Stat` (with a `change` that may be a coloured `badge`, such as `+12%`), `BarChart` (`tone: 'brand'` for orange
+  bars), `TrendChart` (a line you can point at for each day's figures, drawn with uPlot, which loads with the first
+  chart) and `DonutChart` (parts of a whole as a ring).
 - Whatever a plugin draws is fenced in: a fault shows in its own part of the screen and the editor keeps running.
 
 ## Stability
