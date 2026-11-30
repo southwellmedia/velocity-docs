@@ -18,7 +18,7 @@ All seven are off until an owner activates them.
 | Plugin | What it does |
 |---|---|
 | **SEO** | A title and description per entry, a check of each entry, whether a page is listed by search engines, the site's share image, and its Google Search Console and Bing codes. |
-| **Analytics** | The Google Analytics measurement ID, the Tag Manager container and cookie consent, for every page at once with no deploy. The site's layout writes its tags with the ids `pageHead` hands it. |
+| **Analytics** | The Google Analytics measurement ID, the Tag Manager container and cookie consent, for every page at once with no deploy. The site's layout writes its tags with the ids `pageHead` hands it. Connected to Google, it also shows visitors and search traffic from Google Analytics and Search Console on Home and in an Analytics screen: see below. |
 | **Redirects** | Old addresses and where their pages are now. A move takes over only an address that has no page. |
 | **Webhooks** | Posts what happens (a form sent, a contact or deal changed, a page published) to addresses an owner lists, signed when a signing secret is saved. |
 | **Mailchimp** *(experimental)* | Adds whoever sends a form to an audience. |
@@ -26,6 +26,57 @@ All seven are off until an owner activates them.
 | **HubSpot** *(experimental)* | Copies contacts to HubSpot, one way. |
 
 Experimental means tested, but not yet tried against the real service.
+
+## Google Analytics and Search Console reports
+
+With the Analytics plugin on, an owner connects Google once, and then everyone who signs in sees:
+
+- **On Home:** visitors, page views, clicks from search and how often the site was shown in search, for the last
+  28 days beside the 28 before, with visitors a day as a line.
+- **Under Plugins, Analytics:** 7, 28 or 90 days of visitors, visits, page views and time on the site, visitors a
+  day, top pages, channels and sources; then clicks, impressions, click-through rate and average position from
+  Search Console, clicks a day, top searches and top pages in search.
+
+The site signs in to Google with an OAuth client of its own, made in the owner's own Google Cloud project. It reads
+reports and nothing else (`analytics.readonly` and `webmasters.readonly`), keeps the client secret and Google's token
+sealed with the site's secret, and asks Google again at most every 15 minutes. It came after `0.1.0-beta.29`.
+
+### Connecting Google
+
+Open **Plugins**, switch **Analytics** on, then open **Analytics** in the Plugins menu. The screen shows these steps
+with the address to paste in step 5.
+
+1. **Open Google Cloud.** Go to [console.cloud.google.com](https://console.cloud.google.com) and sign in. At the
+   top, choose a project, or press **New project** and give it any name, such as "Website analytics".
+2. **Switch on three APIs.** Open **APIs & Services → Library**. Search for each of these, open it and press
+   **Enable**: *Google Analytics Data API*, *Google Analytics Admin API* and *Google Search Console API*.
+3. **Set up the sign-in screen.** Open **Google Auth Platform** (search for it at the top) and press **Get started**
+   if it asks. App name: your site's name. User support email: yours. Audience: **Internal** if your Google account
+   is part of a Google Workspace organization, otherwise **External**. Contact email: yours. Agree and press
+   **Create**.
+4. **If you chose External, publish it.** In **Google Auth Platform → Audience** press **Publish app**, then
+   **Confirm**, so it says *In production*. Left in *Testing*, Google ends the connection after 7 days. Google does
+   not need to review it: only you sign in with it.
+5. **Make the OAuth client.** In **Google Auth Platform → Clients** press **Create client**. Application type:
+   **Web application**. Name: anything, such as "Velocity CMS". Under **Authorized redirect URIs** press **Add URI**
+   and paste the address the Analytics screen shows, which is your site's address followed by
+   `/admin/plugins/analytics/overview`, for example `https://example.com/admin/plugins/analytics/overview`. Press
+   **Create**.
+6. **Copy the ID and the secret into the editor.** Paste the **Client ID** and **Client secret** into the Analytics
+   screen and press **Save and connect Google**. Sign in with a Google account that can see your Analytics property
+   and your Search Console site, and allow both. With an External app, Google first says it has not verified the
+   app: it is your own, so press **Advanced**, then **Go to** your app's name.
+
+Back in the editor, choose the **Analytics property** and the **Search Console site** from the lists. Either may
+be left out. An owner can change them, change the OAuth client or disconnect Google from the **Connection** card at
+the foot of the Analytics screen.
+
+<Aside type="tip">
+If a part says an API "is not switched on", step 2 was missed for it: enable it, wait a minute and press
+**Try again**. If it says the account cannot read a property, add that Google account to the property in
+Google Analytics (**Admin → Property access management**, Viewer is enough) or to the site in Search Console
+(**Settings → Users and permissions**).
+</Aside>
 
 ## A plugin of your own
 
@@ -71,10 +122,11 @@ cannot start is switched off and listed under Plugins with the reason. It never 
 | `cms.events.on(event, listener)` | Hear what happens: `entry.published`, `entry.saved`, `form.saved`, `submission.received`, `contact.saved`, `deal.saved`, `media.uploaded` and more. A listener that fails is caught and noted. The change it heard of stands. |
 | `cms.checks.add('publish', check)` | A rule an entry must pass before it is published. It answers with what is wrong, by field key, and the editor shows each on its field. |
 | `cms.settings.get()` | What the owner set, by field key. |
-| `cms.secrets.get(key)` | A key or password the owner saved. |
+| `cms.secrets.get(key)` | A key or password the owner saved, or one the plugin kept itself. |
+| `cms.secrets.set(key, value)`, `cms.secrets.remove(key)` | Keep, sealed, something another service hands the plugin, such as the token it gets when an owner connects an account. One the plugin did not declare in `secrets` is never shown in the editor. |
 | `cms.store` | `get`, `set`, `remove`, `list`: small values of the plugin's own, in the site's database. |
 | `cms.tasks` | Work that must not be lost when it fails once. See below. |
-| `cms.routes.add(method, path, handler)` | Answer at `/api/cms/plugins/<name><path>`, for signed-in people. |
+| `cms.routes.add(method, path, handler)` | Answer at `/api/cms/plugins/<name><path>`, for signed-in people. The handler gets the person as `actor` and `can(permission)`, such as `can('plugin:manage')` to tell an owner. |
 | `cms.pages.head(rule)` | Change what a page says about itself: its title, description, whether it is listed, its share image, verification codes and analytics ids. Only text, ids that match their pattern and safe addresses are taken. |
 | `cms.pages.redirect(rule)` | Send a visitor from an address that has no page to a path on the site or an `https` address. |
 | `cms.fields.register(type)` | Add a kind of field. |
@@ -162,8 +214,10 @@ export default function publishLog({ React, ui, client, register }) {
 }
 ```
 
-- `register.screen` adds a screen to the sidebar, `register.entryPanel` a panel on an entry, and
-  `register.control` the control for a kind of field.
+- `register.screen` adds a screen to the sidebar, `register.entryPanel` a panel on an entry,
+  `register.homeCard` a card on Home under the figures at the top (it draws its own `ui.Card`, or `null` when it
+  has nothing for the person signed in), and `register.control` the control for a kind of field.
+- `links.screen(id)` is the address of one of the plugin's own screens, and `links.entry(type, id)` an entry's.
 - A panel shows on every entry unless it says where. `types` names the content types it shows on, by key, and
   `pagesOnly: true` keeps it to entries that have a page of their own on the site (their type has an address
   pattern), so a menu or a page of the settings never gets it. Use `pagesOnly` for anything about a page, such as
@@ -173,7 +227,8 @@ export default function publishLog({ React, ui, client, register }) {
   register.entryPanel({ id: 'preview', title: 'Search preview', pagesOnly: true, Component: SearchPreview });
   ```
 - `client` reaches only the plugin's own addresses.
-- `ui` holds the parts a plugin may build from, such as `Button`, `Card`, `Table`, `Stack`, `Text` and `EmptyState`.
+- `ui` holds the parts a plugin may build from, such as `Button`, `Card`, `Table`, `Stack`, `Text`, `EmptyState`,
+  `Stat`, `BarChart` and `TrendChart`.
 - Whatever a plugin draws is fenced in: a fault shows in its own part of the screen and the editor keeps running.
 
 ## Stability
