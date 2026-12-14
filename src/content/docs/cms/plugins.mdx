@@ -18,7 +18,7 @@ All seven are off until an owner activates them.
 | Plugin | What it does |
 |---|---|
 | **SEO** | A title and description per entry, a check of each entry, whether a page is listed by search engines, the site's share image, and its Google Search Console and Bing codes. With Google connected under Analytics, how each page does in Google Search, tips, and the pages worth working on: see below. |
-| **Analytics** | The Google Analytics measurement ID, the Tag Manager container and cookie consent, for every page at once with no deploy. The site's layout writes its tags with the ids `pageHead` hands it. Connected to Google, it also shows visitors and search traffic from Google Analytics and Search Console on Home and in an Analytics screen: see below. |
+| **Analytics** | The Google Analytics measurement ID, the Tag Manager container and cookie consent, for every page at once with no deploy. The site's layout writes its tags with the ids `pageHead` hands it. Connected to Google, it also shows visitors and search traffic from Google Analytics and Search Console on Home and in an Analytics screen, and sends sales made on Polar's checkout to Google Analytics as purchases: see below. |
 | **Redirects** | Old addresses and where their pages are now. A move takes over only an address that has no page. |
 | **Webhooks** | Posts what happens (a form sent, a contact or deal changed, a page published) to addresses an owner lists, signed when a signing secret is saved. |
 | **Mailchimp** *(experimental)* | Adds whoever sends a form to an audience. |
@@ -130,6 +130,47 @@ If a part says an API "is not switched on", step 2 was missed for it: enable it,
 Google Analytics (**Admin → Property access management**, Viewer is enough) or to the site in Search Console
 (**Settings → Users and permissions**).
 </Aside>
+
+## Sales in Google Analytics
+
+When buyers pay on a payment provider's own checkout page, Google Analytics never sees the sale, so its
+revenue reports show nothing. The Analytics plugin tells Google itself: each order the provider says was
+paid becomes a `purchase` in Google Analytics, with its revenue, tax, coupon and product, and each refund a
+`refund`. Polar is the first provider.
+
+An owner sets it up once on the **Analytics** screen, under **Sales** (it works with or without Google
+connected for reports):
+
+1. **Choose where people pay:** Polar. Press **Save**, and the card shows the site's webhook address.
+2. **Make a Measurement Protocol API secret.** In Google Analytics: **Admin → Data streams →** your site's
+   stream **→ Measurement Protocol API secrets → Create**. Paste it under step 1 of the card. Sales go to the
+   measurement ID saved in the plugin's settings (`G-…`).
+3. **Add a webhook in Polar.** In Polar: **Settings → Webhooks → Add Endpoint**. Paste the webhook address
+   from the card as the URL, keep the format **Raw**, and tick **order.paid** and **order.refunded**.
+4. **Paste Polar's webhook secret** (it starts with `whsec_`) under step 3 of the card, and press **Save**.
+
+A notice is believed only when it is signed with that secret, and an order is sent to Google once, however
+often Polar repeats the notice. Nothing about who bought (an email, a name, an address) is kept by the site
+or sent to Google. The card says how many sales were sent and the last one, and names any problem, such as a
+notice signed with another secret.
+
+### Crediting a sale to the visit
+
+So that Google knows which visit, ad and page led to a sale, the checkout link carries the visitor's Google
+Analytics ids. Load the CMS's checkout script on pages with buy buttons, once, in the layout:
+
+```astro
+---
+import { CHECKOUT_SCRIPT } from '@velocity-astro/cms-astro';
+---
+<script src={CHECKOUT_SCRIPT} defer></script>
+```
+
+As a visitor follows a link to Polar's checkout (`buy.polar.sh`), the script adds `reference_id` with their
+Google Analytics client and session ids, which Polar keeps on the order. A link to any other checkout can be
+marked `data-cms-checkout`. A route of your own that redirects to a checkout does the same with
+`checkoutLink(Astro.request, url)`. A visitor with no Google Analytics cookie (they said no, or block it)
+carries nothing, and their sale is still counted, for nobody.
 
 ## A plugin of your own
 
