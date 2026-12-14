@@ -1,13 +1,15 @@
 ---
 title: Components Overview
-description: "Velocity's 70 production-ready Astro components: UI, patterns, page sections, layout, hero and SEO"
+description: "Velocity's 87 production-ready Astro components: UI, patterns, page sections, layout, hero and SEO"
 sidebar:
   order: 1
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-Velocity includes 70 components, listed in its component registry (`component-registry.json`). `.agents/components.md` describes all of them for [AI coding agents](/getting-started/ai-agents/), and the [CLI](/cli/components/) lets you choose which UI, pattern and hero components a new project includes.
+Velocity includes 87 components, listed in its component registry (`component-registry.json`). `.agents/components.md` describes all of them for [AI coding agents](/getting-started/ai-agents/), and the [CLI](/cli/components/) lets you choose which UI, pattern and hero components a new project includes.
+
+The same components install one at a time into any Astro and Tailwind CSS v4 site, without the rest of Velocity: see [Velocity UI](/ui/).
 
 ## Component Philosophy
 
@@ -21,10 +23,10 @@ Velocity includes 70 components, listed in its component registry (`component-re
 
 <CardGrid>
   <Card title="UI Components" icon="puzzle">
-    41 components in 8 subcategories: form, data display, feedback, overlay, layout, primitives, content and marketing.
+    56 components in 9 subcategories: form, data display, feedback, overlay, layout, navigation, primitives, content and marketing.
   </Card>
   <Card title="Pattern Components" icon="document">
-    10 compositions: ContactForm, NewsletterForm, FormField, SearchInput, PasswordInput, StatCard, EmptyState, Section, PageHeader and MediaSlot.
+    12 compositions: ContactForm, NewsletterForm, FormField, FieldError, Honeypot, SearchInput, PasswordInput, StatCard, EmptyState, Section, PageHeader and MediaSlot.
   </Card>
   <Card title="Sections" icon="list-format">
     15 page sections: Band, PageHero, CtaBand, Faq, Steps, Testimonials, Hours, FeatureGrid, FeatureSplit, Pricing, LogoCloud, StatsBand, ContactSection, Timeline, Team. See [Sections](/components/sections/).
@@ -41,20 +43,21 @@ Velocity includes 70 components, listed in its component registry (`component-re
 
 | Category | Count | Components |
 |----------|-------|------------|
-| UI: Form | 8 | Button, Input, Textarea, Select, Checkbox, Radio, Switch, ToggleGroup |
+| UI: Form | 15 | Button, Input, Textarea, Select, Checkbox, Radio, Switch, ToggleGroup, Label, Slider, Combobox, Toggle, ButtonGroup, InputGroup, CheckboxGroup |
 | UI: Data Display | 10 | Card, Badge, Avatar, AvatarGroup, Table, Pagination, Progress, Skeleton, Carousel, GoogleMap |
 | UI: Feedback | 4 | Alert, Toast, Tooltip, Spinner |
-| UI: Overlay | 8 | Dialog, Sheet, Dropdown, Popover, Tabs, VerticalTabs, Accordion, ConsentBanner |
-| UI: Layout | 1 | Separator |
+| UI: Overlay | 10 | Dialog, Sheet, Dropdown, Popover, Tabs, VerticalTabs, Accordion, ConsentBanner, AlertDialog, HoverCard |
+| UI: Layout | 3 | Separator, ScrollArea, AspectRatio |
 | UI: Primitives | 1 | Icon |
-| UI: Content | 2 | CodeBlock, Kbd |
+| UI: Content | 3 | CodeBlock, Kbd, Prose |
 | UI: Marketing | 7 | Logo, CTA, NpmCopyButton, SocialProof, TerminalDemo, VideoEmbed, AnnouncementBar |
-| Patterns | 10 | ContactForm, NewsletterForm, FormField, SearchInput, PasswordInput, StatCard, EmptyState, Section, PageHeader, MediaSlot |
+| UI: Navigation | 3 | Breadcrumb, NavigationMenu, ThemeToggle |
+| Patterns | 12 | ContactForm, NewsletterForm, FormField, FieldError, Honeypot, SearchInput, PasswordInput, StatCard, EmptyState, Section, PageHeader, MediaSlot |
 | Sections | 15 | Band, PageHero, CtaBand, Faq, Steps, Testimonials, Hours, FeatureGrid, FeatureSplit, Pricing, LogoCloud, StatsBand, ContactSection, Timeline, Team |
 | SEO | 1 | Breadcrumbs |
 | Layout | 2 | Header, Footer |
 | Hero | 1 | Hero |
-| **Total** | **70** | 41 UI, 10 patterns, 15 sections, 1 SEO, 2 layout, 1 hero |
+| **Total** | **87** | 56 UI, 12 patterns, 15 sections, 1 SEO, 2 layout, 1 hero |
 
 ## Also in Your Project
 
@@ -66,7 +69,7 @@ Velocity's layouts and pages also use these building blocks. They aren't in the 
 | `src/components/layout/` | `ThemeToggle`, `LanguageSwitcher` and `Analytics`, alongside `Header` and `Footer` |
 | `src/components/seo/` | `SEO`, `JsonLd` and `InlineScript` (`Breadcrumbs` is in the registry) |
 | `src/components/blog/` | `ArticleHero`, `BlogCard`, `ShareButtons` and `RelatedPosts` |
-| `src/components/landing/` | `CTA`, `Credibility`, `FeatureTabs`, `LighthouseScores` and `TechStack`, used by the demo pages |
+| `src/components/landing/` | `BuildReceipt`, `WhatsNew`, `SpecimenWall` and `GetStarted`, used by the demo home page |
 
 ## Import Patterns
 

@@ -1,0 +1,95 @@
+---
+title: Velocity UI
+description: Velocity's components installed one at a time into any Astro and Tailwind CSS v4 site, as source you own
+sidebar:
+  order: 1
+  label: Overview
+---
+
+import { Aside, Steps, LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+**Velocity UI** is Velocity's component kit on its own. The same accessible, translated and themed Astro
+components that every Velocity project has can be added to any Astro site that uses Tailwind CSS v4, one at a
+time, with one command. They are copied into your project as source, so you own every line. It is free and MIT
+licensed.
+
+Docs, live previews and the install command for every component are at
+[deployvelocity.com/ui](https://deployvelocity.com/ui/).
+
+<Aside title="On the Velocity starter?">
+Every component is already in your project, with translations, pages and tests. There is nothing to install.
+</Aside>
+
+## Install
+
+<Steps>
+1. **Start from an Astro project with Tailwind CSS v4.** Add Tailwind if it isn't there yet. React is only needed
+   for the React versions of components.
+
+   ```bash
+   npx astro add tailwind
+   ```
+
+2. **Set up Velocity UI.** This adds the design tokens, both themes, the stylesheet and the small utilities every
+   component shares, and points the `@/` alias at `src/` in `tsconfig.json`. Your own files are left alone.
+
+   ```bash
+   npx @velocity-astro/ui init
+   ```
+
+3. **Import the stylesheet once,** in the layout every page uses. It replaces your own `@import "tailwindcss"`.
+
+   ```astro title="src/layouts/Layout.astro"
+   ---
+   import '@/styles/velocity-ui.css';
+   ---
+   ```
+
+4. **Add components.** Each comes with the components it uses and installs the packages it needs.
+
+   ```bash
+   npx @velocity-astro/ui add button card
+   ```
+</Steps>
+
+## Commands
+
+Each runs as `npx @velocity-astro/ui <command>`:
+
+| Command | What it does |
+|---|---|
+| `init` | Tokens, themes, styles and utilities, plus the `@/` alias |
+| `add <name>` | A component and everything it uses |
+| `list` | Every component, by group |
+| `diff <name>` | Which of a component's files differ from the latest |
+| `login <key>` | Saves your [Velocity UI Pro](/ui/pro/) license key, after checking it |
+| `add pro/<name>` | A Pro block and the free components it uses |
+| `logout` | Forgets the key |
+
+A file you changed is never replaced unless you pass `--overwrite`. Other options: `--dry-run` (says what would be
+written and installed, and writes nothing), `--no-install`, `--cwd <folder>` and `--registry <url>`.
+
+## What's offered
+
+Every component of the Velocity starter that stands on its own: form controls, overlays, data display, feedback,
+navigation, content and marketing pieces, patterns such as the search input and stat card, and the page sections
+(PageHero, FeatureGrid, Pricing, Team, Timeline and the rest). The parts that read a Velocity project's own config,
+such as the header, the footer and the forms wired to Astro Actions, are only in the starter.
+
+The components are made in the [Velocity starter](https://github.com/southwellmedia/velocity) and listed in its
+`component-registry.json`, so a fix there reaches both. [Components](/components/) in these docs describes them as
+they are used in a Velocity project.
+
+## Fonts and languages
+
+The themes use Manrope, Outfit and JetBrains Mono through the variables `--font-manrope`, `--font-outfit` and
+`--font-jetbrains-mono`. Until you load them, system fonts stand in. With Astro's Fonts API, register each with that
+`cssVariable` and render `<Font />` in your layout's head.
+
+Built-in labels (close, next, copied) come in English, Spanish and French, chosen from the page's locale
+(`Astro.currentLocale`). Change or add words in `src/lib/velocity-ui/strings.ts`.
+
+<CardGrid>
+  <LinkCard title="Browse the components" description="Live previews, props and code for each one." href="https://deployvelocity.com/ui/components/" />
+  <LinkCard title="Velocity UI Pro" description="Paid blocks that install the same way." href="/ui/pro/" />
+</CardGrid>

@@ -27,6 +27,14 @@ All seven are off until an owner activates them.
 
 Experimental means tested, but not yet tried against the real service.
 
+A site can start a plugin that comes with the CMS switched on, until an owner switches it off in the editor:
+
+```js
+velocityCms({ pluginsOn: ['seo'] })
+```
+
+What an owner chose always wins.
+
 ## Google Analytics and Search Console reports
 
 With the Analytics plugin on, an owner connects Google once, and then everyone who signs in sees:
@@ -56,6 +64,32 @@ With the SEO plugin on as well, it uses the same connection. Nobody connects Goo
 - **For agents:** `seo_search_opportunities`, `seo_entry_search` and `seo_suggest_search_text`. An agent's suggested
   title and description change nothing on the site: they wait beside the entry, under Search preview, until a
   person presses **Use it** and saves, or **Put away**.
+
+### The SEO screen
+
+**SEO**, listed under Home while the plugin is on, does the work as well as listing it:
+
+- **Overview** opens with a health score (text right, pages Google indexed, the trend in clicks, and searches no
+  page answers, each part weighed only when it can be judged), then clicks, times shown, click-through and place
+  with how each moved, a chart of clicks or times shown a day, which pages Google indexed (asked page by page with
+  URL Inspection, kept a day), the sitemaps Google holds, a chart of each page's place against its click-through,
+  and **What to do next**: each step with the button that does it.
+- **Pages** lists every page with a search, filters (problems, low click-through, not indexed, waiting for review)
+  and ticks, so many pages are acted on at once.
+- **Google Search** is the list of opportunities above.
+
+Titles and descriptions are written three ways, and nothing goes live until a person presses **Use**:
+
+- A description that is too long is **shortened by rule**, keeping whole sentences or whole words and adding
+  nothing.
+- With an **Anthropic (Claude) or OpenAI (ChatGPT) key** saved in the plugin's settings, it writes titles and
+  descriptions from what each page says and the searches it is found by.
+- Without one, the pages are put in a **queue for the site's connected agent**, which reads them with `seo_audit`
+  and answers with `seo_suggest_many`. While the plugin runs, the MCP server also publishes the
+  `cms-improve-search` skill, the playbook for that job.
+
+Every suggestion waits in a review window, where it can be changed, used or put away, one by one or all at once.
+The share image's alt text is set in the SEO panel beside each entry.
 
 A tip compares a page with how often results at its place are usually clicked, from public studies of Google's
 results. It is a nudge, not a promise. Search Console counts the last two days late.

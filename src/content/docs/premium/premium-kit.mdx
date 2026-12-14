@@ -1,6 +1,6 @@
 ---
 title: The Premium Kit
-description: The 29 shared components every Velocity Premium template is built from
+description: The shared components every Velocity Premium template is built from, and the Velocity UI Pro blocks it uses
 sidebar:
   order: 5
 ---
@@ -9,7 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 The Premium Kit is the set of components every template is built from. It sits on top of Velocity's free
 components: its cards, fields, buttons and sections are Velocity's own, restyled, so the kit follows your theme,
-both colour modes and every language you add.
+both colour modes and every language you add. Since kit 1.1.0 some of its pieces are [Velocity UI Pro](/ui/pro/)
+blocks, which ship with it.
 
 ## Where it lives
 
@@ -18,6 +19,7 @@ The whole kit ships inside every template, whichever one you start from:
 | Path in a site | What it is |
 |---|---|
 | `src/components/premium/` | The components, and a `README.md` describing each one |
+| `src/components/pro/` | The Velocity UI Pro blocks the kit builds on |
 | `src/styles/premium.css` | Shared kit styles and skins |
 | `src/components/premium/kit.json` | The kit version, used by `pnpm kit:update` |
 | `scripts/kit-update.mjs` | The `kit:update` command |
@@ -32,33 +34,42 @@ The same kit is at the top of the Premium repository in `kit/`, with its changel
 | `PageHero` | Inner-page opening band with the page's h1 and an aside photo slot |
 | `CtaPanel` | Velocity's CtaBand as a panel: brand, slate or photo |
 | `NewsletterBand` | Newsletter strip above the footer |
-| `Testimonials` | Reviews as a spotlight, cards, wall, people or marquee |
 | `Faq` | Velocity's Faq, one open at a time, with FAQPage structured data |
 | `Steps` | Velocity's Steps as a list, a row or large numbers |
 | `HoursTable` | Opening hours with live open/closed status and today highlighted |
 | `OpenStatus` | The live "open now" line |
-| `PricingTable` | Plans with a monthly/annual switch and a seat calculator |
 | `CompareTable` | Plan comparison with grouped rows and a sticky header |
-| `FeatureBento` | Bento grid of feature cards with demos that play on scroll, hover and focus |
 | `Showcase` | Gallery of work with pointer zoom, a featured item and captions |
-| `Rating` | Stars with half values |
 | `CommandPalette` | ⌘K palette with grouped links and actions |
 | `FilterGrid` | A floating filter and sort bar over a grid |
+| `ChipFilter` | A row of filter chips over a list, announcing how many items show |
 | `Lookup` | Search lookup for long lists |
 | Saved lists | Wishlists and saved items kept in the browser, with heart buttons |
 | `Lightbox` | Photo viewer |
 | `Hotspots` | Pins over a photo |
-| `StepForm` | Multi-step forms for bookings, quotes and enquiries |
 | `Counter` | A number field with minus and plus buttons |
 | `ActionBar` | Mobile bottom action bar |
 | `CodeBlock`, `CodeTabs` | Highlighted code with a copy button; code in tabs |
 | `Motion` | Scroll reveals and numbers that count up |
-| `Marquee` | Self-scrolling row with pause |
 | `Spotlight` | A glow and lit border that follow the pointer |
 | `SocialLinks` | Social icons |
 
+These are Velocity UI Pro blocks in `src/components/pro/`, with the same props they had in the kit:
+
+| Block | What it is | Was |
+|---|---|---|
+| `StepForm` | Multi-step forms for bookings, quotes and enquiries | `premium/StepForm` |
+| `Marquee` | Self-scrolling row with pause, in any look | `premium/Marquee` |
+| `PricingSeats` | Plans with a monthly/annual switch and a seat calculator | `premium/PricingTable` |
+| `BentoDemos` | Bento grid of feature cards with demos that play on scroll, hover and focus | `premium/FeatureBento` |
+| `Testimonials` | Reviews as a spotlight, cards, wall, people or marquee | `premium/Testimonials` |
+| `Rating` | Stars with half values | `premium/Rating` |
+
+Their class names start with `pro-` (they were `kit-`), and every rule of their own has zero specificity, so a
+site's stylesheet always wins. `kit/CHANGELOG.md` lists each rename.
+
 Each component's props are typed and documented at the top of its file. The quickest example of one in use is a
-template that uses it: search the Premium repository, for example `grep -rn "premium/PricingTable" .`.
+template that uses it: search the Premium repository, for example `grep -rn "premium/FilterGrid" .`.
 
 ## Restyling it
 
