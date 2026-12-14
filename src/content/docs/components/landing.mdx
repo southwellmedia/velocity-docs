@@ -44,7 +44,7 @@ For two-column hero sections with media:
 import Hero from '@/components/hero/Hero.astro';
 import { Badge } from '@/components/ui';
 import { Button } from '@/components/ui';
-import TerminalDemo from '@/components/landing/TerminalDemo';
+import { TerminalDemo } from '@/components/ui';
 ---
 
 <Hero layout="split" size="lg" showGrid showBlob blobPosition="right">
@@ -187,96 +187,20 @@ For dark background sections:
 
 ---
 
-## Credibility
+## The demo home page
 
-CLI feature showcase with terminal-style card and project stats. Self-contained with no props — edit the component directly to customize content.
-
-```astro
----
-import Credibility from '@/components/landing/Credibility.astro';
----
-
-<Credibility />
-```
-
----
-
-## LighthouseScores
-
-Displays perfect Lighthouse scores with animated circular gauges. Self-contained with no props — scores are defined internally.
-
-```astro
----
-import LighthouseScores from '@/components/landing/LighthouseScores.astro';
----
-
-<LighthouseScores />
-```
-
----
-
-## TechStack
-
-Technology showcase:
-
-```astro
----
-import TechStack from '@/components/landing/TechStack.astro';
----
-
-<TechStack
-  title="Built with modern technologies"
-  technologies={[
-    { name: 'Astro', icon: 'astro', description: 'Web framework' },
-    { name: 'Tailwind', icon: 'tailwind', description: 'CSS framework' },
-    { name: 'TypeScript', icon: 'typescript', description: 'Type safety' },
-  ]}
-/>
-```
-
----
-
-## FeatureTabs
-
-Interactive feature showcase (React component):
-
-```astro
----
-import FeatureTabs from '@/components/landing/FeatureTabs';
----
-
-<FeatureTabs
-  client:visible
-  features={[
-    {
-      id: 'components',
-      title: '70 Components',
-      description: 'Production-ready UI components',
-      image: '/features/components.png',
-    },
-    {
-      id: 'theming',
-      title: 'Design System',
-      description: 'Complete design token system',
-      image: '/features/theming.png',
-    },
-  ]}
-/>
-```
-
----
-
-## Example Landing Page
+`src/components/landing/` holds the components of the demo's home page (`npm create velocity-astro@latest -- --demo`,
+and [demo.deployvelocity.com](https://demo.deployvelocity.com)): `BuildReceipt` (the versions, component count,
+agent skills, languages, JavaScript on the page, pages built and build time of that build, read when it renders
+and filled in by `integrations/build-receipt.mjs` when the build finishes), `WhatsNew`, `SpecimenWall` and
+`GetStarted`. They are for that page. To build your own landing page, use the Hero, the CTA and the
+[page sections](/components/sections/):
 
 ```astro
 ---
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import Hero from '@/components/hero/Hero.astro';
 import { CTA, Badge, Button, Logo } from '@/components/ui';
-import Credibility from '@/components/landing/Credibility.astro';
-import FeatureTabs from '@/components/landing/FeatureTabs';
-import LighthouseScores from '@/components/landing/LighthouseScores.astro';
-import TechStack from '@/components/landing/TechStack.astro';
 ---
 
 <LandingLayout title="Velocity">
@@ -294,13 +218,7 @@ import TechStack from '@/components/landing/TechStack.astro';
     </Fragment>
   </Hero>
 
-  <Credibility />
-
-  <FeatureTabs client:visible features={[...]} />
-
-  <LighthouseScores />
-
-  <TechStack technologies={[...]} />
+  <!-- Page sections: FeatureGrid, StatsBand, Testimonials, Pricing… -->
 
   <CTA variant="default" size="xl" maxWidth="lg">
     <Logo slot="logo" size="2xl" class="mx-auto" />

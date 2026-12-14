@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Velocity Astro Docs",
-      description: "Modern Astro Starterkit built on Astro 7 + Tailwind CSS v4",
+      description: "Docs for Velocity, the Astro 7 starter kit, and Velocity UI, Velocity CMS and Velocity Premium",
 
       logo: {
         light: "./src/assets/branding/logo-full.svg",
@@ -47,6 +47,12 @@ export default defineConfig({
             { label: "Scripts", slug: "getting-started/scripts" },
             { label: "AI Coding Agents", slug: "getting-started/ai-agents" },
           ],
+        },
+        {
+          label: "Velocity UI",
+          badge: { text: "New", variant: "success" },
+          collapsed: false,
+          autogenerate: { directory: "ui" },
         },
         {
           label: "Velocity Premium",

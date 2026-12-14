@@ -171,9 +171,15 @@ Its tools call the same services as the editor, as the app or the token:
 | `get_sections`, `add_section`, `update_section`, `move_section`, `remove_section`, `set_sections` | Build a page from sections. |
 | `publish_entry`, `unpublish_entry`, `schedule_entry`, `preview_link` | Publish, schedule and preview. A token that may not publish is refused. |
 | `list_forms`, `create_form`, `list_submissions`, and the tools for contacts, the pipeline, custom fields and deals | Forms and the CRM. The tools for contacts, deals and submissions are listed only to a token that may read personal data. |
+| `get_likes` | How many likes entries have, for a type that takes them. |
 | `design_new_section` | Says how to add a new kind of section in code. |
+| `seo_*` and other plugins' tools | Added by a plugin an owner switched on, named after it, such as `seo_search_opportunities`, `seo_audit` and `seo_suggest_many`. Listed only while the plugin runs. See [the SEO plugin](/cms/plugins/#google-search-in-the-seo-plugin). |
 
-Formatted text can be written as `{ "markdown": "..." }`.
+Beside its tools the server publishes skills (Skills over MCP), so an app that was only given the site's address
+already knows how to do a whole job here, with the site's own content types and blocks named in them:
+`cms-build-page`, `cms-write-content`, `cms-bring-content-in`, `cms-add-section`, `cms-follow-up-leads` (only for an app that may read contacts), and
+`cms-improve-search` while the SEO plugin runs. An app that lists resources reads each as
+`skill://<name>/SKILL.md`. A skill teaches and grants nothing: every rule stays in the tools.
 
 ### Pages stay on the template's rails
 

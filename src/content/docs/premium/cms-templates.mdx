@@ -8,17 +8,20 @@ sidebar:
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Lifetime access includes a second version of some templates, already wired to [Velocity CMS](/cms/). Every page,
-menu, form and word a visitor sees is edited at `/admin`, and a change is on the site about a second after it is
-published. It is the same design as the static template.
+Every template also comes already wired to [Velocity CMS](/cms/). Every page, menu, form and word a visitor sees is
+edited at `/admin`, and a change is on the site about a second after it is published. It is the same design as the
+static template.
 
 You choose per site. Nobody has to use the CMS: the static template keeps content in files, needs no database and
 no sign-in, and deploys anywhere. Pick the CMS version when someone who does not write code will edit the site.
 
-| Template | Static | On Velocity CMS | Demo of the CMS version |
-|---|---|---|---|
-| Real Estate | `real-estate/` | `real-estate-cms/` | [realestate.deployvelocity.com](https://realestate.deployvelocity.com) |
-| Restaurant | `restaurant/` | `restaurant-cms/` | [restaurant.deployvelocity.com](https://restaurant.deployvelocity.com) |
+With lifetime access, the CMS version of each template is the folder of the same name ending in `-cms`, such as
+`restaurant-cms/` beside `restaurant/`. A template bought on its own has it on the `cms` branch of its own
+repository (see [Get access](/premium/access/#one-template-on-its-own)).
+
+Each CMS version has a live demo with one click into its editor, all listed at
+[deployvelocity.com/cms/demo](https://deployvelocity.com/cms/demo/). Everyone shares the demos, so change whatever
+you like: nothing reaches past the demo.
 
 <Aside type="caution" title="Velocity CMS is in beta">
 Read its [known limits](/cms/limits/) before you build a client's site on it.
@@ -77,17 +80,28 @@ yours in the editor under **Media**.
 
 ## Deploy
 
-A site on the CMS draws its pages on a server, so it needs a host that runs Node. The folder's `README.md` has the
-steps for both of these:
+A site on the CMS draws its pages on a server. The folder's `README.md` has the steps for each of these:
 
 - **A server that keeps its disk** (a VPS, Railway or Fly with a volume, Render with a disk): build, start, and
   put `cms/data.db` on the disk that is kept.
 - **Vercel:** the database lives on [Turso](https://turso.tech), made from your own file with
   `turso db create my-site --from-file cms/data.db`, and uploads go to a bucket you name under **Settings**.
+- **Cloudflare Workers** (experimental), in one command:
 
-On either, set `VELOCITY_CMS_SECRET` to the value in your `.env`, and both `SITE_URL` and `VELOCITY_CMS_ORIGIN`
-to the site's address. All three must be set when the site is built as well as when it runs. Netlify and
-Cloudflare are not tried yet.
+  ```bash
+  pnpm deploy:cloudflare you@example.com "Your Name"
+  ```
+
+  It signs you in to Cloudflare, makes a D1 database for the content and an R2 bucket for uploads, writes
+  `wrangler.jsonc`, keeps the site's secret in `.env.cloudflare` (not in git: keep a copy), builds and deploys to
+  `https://<site>.<your-account>.workers.dev`, copies the template's content into the new database, makes you the
+  owner and prints a sign-in link. Run it again to deploy a change. On your own domain, add it to the Worker in the
+  Cloudflare dashboard, then run `pnpm deploy:cloudflare --url https://your-domain.com`. A new sign-in link:
+  `pnpm exec velocity-cms link you@example.com --cloudflare`.
+
+On a server or Vercel, set `VELOCITY_CMS_SECRET` to the value in your `.env`, and both `SITE_URL` and
+`VELOCITY_CMS_ORIGIN` to the site's address. All three must be set when the site is built as well as when it runs.
+Netlify is not tried yet.
 
 See [Install](/cms/install/) for every setting.
 
@@ -96,7 +110,7 @@ See [Install](/cms/install/) for every setting.
 - **Email:** until it is set up under **Settings**, sign-in links and notices from forms are only written to the
   server's log.
 - **Forms:** open each form under **Forms** and say who is emailed when one is sent.
-- **Spam:** under **Settings**, you can add a Cloudflare Turnstile check.
+- **Spam:** under **Settings**, **Forms and spam**, you can add a Cloudflare Turnstile or Google reCAPTCHA v3 check.
 - **Business details:** the name, address, hours and phone number are under **Settings**.
 
 ## Checks and updates

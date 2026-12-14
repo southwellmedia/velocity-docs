@@ -3,7 +3,7 @@ title: Velocity Documentation
 description: Modern Astro Starterkit built on Astro 7 + Tailwind CSS v4. Get your next project up and running in minutes.
 template: splash
 hero:
-  tagline: A production-ready Astro starterkit with 70 components, built-in i18n, strict CSP, and a complete design system.
+  tagline: A production-ready Astro starterkit with 87 components, built-in i18n, strict CSP, and a complete design system.
   image:
     file: ../../assets/branding/logomark.svg
   actions:
@@ -21,9 +21,9 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
 ## Why Velocity?
 
 <CardGrid stagger>
-  <Card title="70 Components" icon="puzzle" link="/components/">
-    Button, Input, Card, Badge, Alert, Header, Footer, and 39 more
-    production-ready components.
+  <Card title="87 Components" icon="puzzle" link="/components/">
+    56 UI components, 12 patterns, 15 page sections, a hero, breadcrumbs and
+    the header and footer. Accessible, typed and translated.
   </Card>
   <Card title="Design System" icon="seti:css" link="/design-system/">
     Three-tier token architecture with OKLCH colors, automatic dark mode, and
@@ -53,6 +53,32 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
   </Card>
   <Card title="Built for AI Agents" icon="rocket">
     Rules, seven skills, a reference to every component and an agent-ready check help your coding agent follow Velocity's conventions. Tested with Claude Code. [Learn more](/getting-started/ai-agents/).
+  </Card>
+</CardGrid>
+
+## The Velocity family
+
+Velocity is the free starter. Three more pieces build on it, and each one is optional.
+
+<CardGrid>
+  <Card title="Velocity UI" icon="puzzle" link="/ui/">
+    The same components, installed one at a time into any Astro and Tailwind
+    CSS v4 site with one command. Velocity UI Pro adds paid blocks.
+    [Learn more](/ui/).
+  </Card>
+  <Card title="Velocity CMS" icon="pencil">
+    Our open source CMS for Astro: a visual editor at `/admin`, pages built
+    from sections, forms and a CRM. [Learn more](/cms/), or
+    [try a demo](https://deployvelocity.com/cms/demo/).
+  </Card>
+  <Card title="Velocity Premium" icon="star">
+    Complete sites for a kind of business, each as a static site or already
+    wired to Velocity CMS. Lifetime access includes Velocity UI Pro.
+    [Learn more](/premium/).
+  </Card>
+  <Card title="Velocity Cloud" icon="rocket">
+    Hosting for sites on Velocity CMS, with a template set up for you. Coming
+    soon: [deployvelocity.com/cloud](https://deployvelocity.com/cloud/).
   </Card>
 </CardGrid>
 
@@ -87,7 +113,7 @@ Your site will be available at `http://localhost:4321`.
 
 ## Built With
 
-- **Astro 7** — The web framework for content-driven websites
+- **Astro 7.5** — The web framework for content-driven websites
 - **Tailwind CSS v4** — A utility-first CSS framework
 - **TypeScript** — JavaScript with syntax for types
 - **OKLCH Colors** — Perceptually uniform color space

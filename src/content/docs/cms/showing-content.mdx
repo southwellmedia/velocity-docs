@@ -167,3 +167,18 @@ export const collections = { posts };
 
 Each entry gets the id `<locale>/<slug>`. A change then shows after the next build, and the editor still needs a
 server to run on.
+
+## Finding the CMS's collections
+
+Both loaders describe each collection they feed: the content type it reads, and whether it is read live or at the
+build (`{ velocityCms: { type, read } }`). A site that turns on Astro 7.5's `experimental.collectionMetadata` finds
+them with `getCollectionsMetadata()` and `isCmsCollection`, without knowing their names. Without the flag nothing
+changes.
+
+```ts
+import { getCollectionsMetadata } from 'astro:content';
+import { isCmsCollection } from '@velocity-astro/cms-astro';
+
+const cms = (await getCollectionsMetadata()).filter(isCmsCollection);
+// [{ name: 'posts', descriptors: { velocityCms: { type: 'posts', read: 'live' } }, … }]
+```

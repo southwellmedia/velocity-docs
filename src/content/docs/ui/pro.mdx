@@ -1,0 +1,49 @@
+---
+title: Velocity UI Pro
+description: Paid blocks for Astro (heroes, sign-in screens, booking and quote flows, pricing, testimonials, shader backdrops) that install like Velocity UI
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Velocity UI Pro** adds 49 finished blocks to [Velocity UI](/ui/): heroes, sign-in and sign-up screens, booking
+and quote flows, pricing, testimonials, feature sections and 8 shader backdrops. They are built from the free
+components and the same design tokens, so they follow your theme in light and dark, and they install the same
+way, as source you own. Previews of every block are at
+[deployvelocity.com/ui/pro](https://deployvelocity.com/ui/pro/).
+
+It is a one-time payment of $79. Buying it, or
+[Velocity Premium](/premium/) lifetime access, gives you a license key and read access to the private repository
+the blocks are made in.
+
+## Install a block
+
+You need [Velocity UI set up](/ui/#install) in the project first, or a Velocity project.
+
+<Steps>
+1. **Save your license key.** It is on your Polar receipt, and in your
+   [customer portal](https://polar.sh/southwell-media/portal). The command checks it, then keeps it in
+   `~/.config/velocity-ui`.
+
+   ```bash
+   npx @velocity-astro/ui login <license-key>
+   ```
+
+2. **Add a block** by its name, which each block's page shows:
+
+   ```bash
+   npx @velocity-astro/ui add pro/hero-showcase
+   ```
+
+   It brings the free components the block uses, and the packages it needs.
+</Steps>
+
+`npx @velocity-astro/ui logout` forgets the key. On a build server, set `VELOCITY_UI_LICENSE` in place of `login`.
+
+
+## On Velocity Premium
+
+Premium templates are built on Velocity UI and Velocity UI Pro, and ship the Pro blocks they use in
+`src/components/pro/`. The Premium Kit's multi-step forms, marquee, seat-based pricing, bento grid, testimonials
+and ratings are Pro blocks: see [The Premium Kit](/premium/premium-kit/).

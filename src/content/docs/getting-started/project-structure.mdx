@@ -20,21 +20,23 @@ Velocity follows a structured organization designed for scalability and maintain
   - assets/
     - branding/ Logo files (logomark.svg, logo-full.svg, etc.)
   - components/
-    - ui/ 41 components organized by subcategory
-      - form/ Button, Input, Textarea, Select, Checkbox, Radio, Switch
-      - data-display/ Card, Badge, Avatar, AvatarGroup, GoogleMap, Table, Pagination, Progress, Skeleton
-      - feedback/ Alert, Toast, Tooltip
-      - overlay/ ConsentBanner, Dialog, Dropdown, Tabs, VerticalTabs, Accordion
-      - layout/ Separator
+    - ui/ 56 components organized by subcategory
+      - form/ Button, ButtonGroup, Input, InputGroup, Textarea, Select, Combobox, Checkbox, CheckboxGroup, Radio, Switch, Slider, Toggle, ToggleGroup, Label
+      - data-display/ Card, Badge, Avatar, AvatarGroup, Carousel, GoogleMap, Table, Pagination, Progress, Skeleton
+      - feedback/ Alert, Toast, Tooltip, Spinner
+      - overlay/ Accordion, AlertDialog, ConsentBanner, Dialog, Dropdown, HoverCard, Popover, Sheet, Tabs, VerticalTabs
+      - layout/ Separator, ScrollArea, AspectRatio
+      - navigation/ Breadcrumb, NavigationMenu, ThemeToggle
       - primitives/ Icon
-      - content/ CodeBlock
-      - marketing/ Logo, CTA, NpmCopyButton, SocialProof, TerminalDemo
-    - patterns/ 10 composed components (ContactForm, Section, PageHeader, etc.)
+      - content/ CodeBlock, Kbd, Prose
+      - marketing/ Logo, CTA, NpmCopyButton, SocialProof, TerminalDemo, VideoEmbed, AnnouncementBar
+    - patterns/ 12 composed components (ContactForm, Section, PageHeader, etc.)
+    - blocks/ 15 page sections (PageHero, FeatureGrid, Pricing, Team, etc.)
     - layout/ Header, Footer, ThemeToggle, Analytics, LanguageSwitcher
     - site/ SiteHeader and SiteFooter, rendered by every layout (yours)
     - seo/ SEO, JsonLd, Breadcrumbs, InlineScript
     - blog/ 4 blog components (ArticleHero, BlogCard, etc.)
-    - landing/ 5 landing page components
+    - landing/ The demo home page (BuildReceipt, WhatsNew, SpecimenWall, GetStarted)
     - hero/ Hero component
   - config/
     - site.config.ts Site metadata, branding, contact info
@@ -116,8 +118,8 @@ Pages are prerendered. Only Astro Actions, and any route you mark `export const 
 
 Components are organized by category:
 
-- **ui/** — 41 components organized into subcategories (form, data-display, feedback, overlay, layout, primitives, content, marketing)
-- **patterns/** — 10 composed patterns (ContactForm, FormField, SearchInput, Section, PageHeader, MediaSlot, etc.)
+- **ui/** — 56 components organized into subcategories (form, data-display, feedback, overlay, layout, navigation, primitives, content, marketing)
+- **patterns/** — 12 composed patterns (ContactForm, FormField, SearchInput, Section, PageHeader, MediaSlot, etc.)
 - **layout/** — Page structure (Header, Footer, ThemeToggle, LanguageSwitcher, Analytics)
 - **site/** — Your `SiteHeader` and `SiteFooter`. Every layout renders them, and upgrades leave them alone
 - **seo/** — SEO utilities (meta tags, JSON-LD, inline scripts with CSP hashes)

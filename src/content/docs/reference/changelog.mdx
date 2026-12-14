@@ -5,6 +5,66 @@ sidebar:
   order: 2
 ---
 
+## v2.11.0 (2026-12-12)
+
+- **Sections take your own cards.** Pass a function as the child of Team, FeatureGrid, Timeline, Pricing or
+  LogoCloud and it draws each item, typed from the items you give it, with `listClass`, `itemClass` and
+  `listAttrs` for the layout.
+- **New components:** `Honeypot`, `FieldError` and `AccordionItem`.
+- **MediaSlot** gains more ratios, `sizes` and placeholder tones. **Sheet** opens from the top and takes a label
+  instead of a title. **Dialog** takes an eyebrow and can scroll its body. **Slider** takes `inputClass`.
+  **VerticalTabs** takes `split` for when the tabs sit beside the content.
+
+Velocity now has 87 components: 56 UI, 12 patterns, 15 sections, Breadcrumbs, 2 layout and 1 hero.
+
+## v2.10.1 (2026-12-12)
+
+- **Hover cards and tooltips work on touch screens.** Tap a hover card's link once to open the card and again to
+  follow it; tap a tooltip's target to see the tip.
+
+## v2.10.0 (2026-12-12)
+
+**Velocity UI begins.**
+
+- **15 new components:** NavigationMenu, Combobox, Slider, AlertDialog, HoverCard, Breadcrumb, Toggle,
+  ButtonGroup, InputGroup, CheckboxGroup, Label, ScrollArea, AspectRatio, Prose and ThemeToggle.
+- **Every icon is drawn from Lucide**, built-in labels are translated, and shadcn token names work with Velocity
+  themes.
+- **Progress, Toast, StatCard and the form success messages** pass contrast and naming checks.
+- **The components install into any Astro + Tailwind CSS v4 site**, one at a time, with
+  `npx @velocity-astro/ui`. See [Velocity UI](/ui/).
+
+## v2.9.0 (2026-12-11)
+
+**Velocity runs on Astro 7.5.**
+
+- **Build once, run anywhere.** The build no longer holds paths from the machine that made it. Build in CI, copy
+  `dist/` with `node_modules/` beside it to your server, and run `node dist/server/entry.mjs`. A cached build also
+  survives a moved CI checkout.
+- **Faster server rendering** for pages with many components. Astro made this change.
+- **Fixes since 7.4.5:** HTML escaping of objects in templates, CSP hashes for styles inside MDX posts, Cloudflare
+  requests after a cancelled one, and `/_image` returning 404 or 502 for a missing remote image instead of 500.
+- **Updated packages:** `astro` 7.5.0, `@astrojs/mdx` 8.2.0, `@astrojs/node` 11.2.0, `@astrojs/react` 7.1.10,
+  `@astrojs/vercel` 12.0.1, `@astrojs/netlify` 8.2.15.
+
+## v2.8.0 (2026-11-30)
+
+- **Site hooks** (`src/config/hooks.ts`) let a project change what Velocity's own files do without editing them,
+  so upgrades never undo the change: attributes on `<html>`, the favicon, a page's title, description and robots,
+  words asked before the translation files, and where blog posts come from for the feed and share images.
+  Velocity CMS uses them.
+- **`check:agent`** now passes a site whose every page is rendered on demand. It checks the source and says which
+  checks of built pages it skipped.
+- **`X-Frame-Options` is `SAMEORIGIN`**, so a site's own pages may frame each other (an editor's preview) and no
+  other site may.
+
+## v2.7.4 (2026-11-26)
+
+- **Builds and deploys on Cloudflare Workers.** A project built for Cloudflare failed while drawing share images,
+  because pages were built in the Workers runtime, which cannot load the image library. Pages are now built in
+  Node, and only the form Actions run as a Worker. Nothing changes on Node, Vercel or Netlify. See
+  [Cloudflare](/deployment/cloudflare/).
+
 ## v2.7.3 (2026-11-17)
 
 - **Fix:** `tests/unit/schema.test.ts` and `tests/unit/schema-search.test.ts` now pass on any project's site config and routes. In 2.7.2 one case expected a search route and another expected a phone and an address in the site config, so a project without them failed its unit tests after upgrading.

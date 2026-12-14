@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <strong>Velocity Documentation</strong> — Official docs for the Velocity Astro 7 starterkit.
+  <strong>Velocity Documentation</strong> — Official docs for Velocity, the Astro 7 starter kit, and Velocity UI, Velocity CMS and Velocity Premium.
 </p>
 
 <p align="center">
-  <a href="https://velocity-docs-two.vercel.app">Live Site</a> &middot;
+  <a href="https://docs.deployvelocity.com">Live Site</a> &middot;
   <a href="https://github.com/southwellmedia/velocity">Velocity Repo</a> &middot;
   <a href="https://github.com/southwellmedia/create-velocity-astro">CLI Tool</a>
 </p>
@@ -23,8 +23,9 @@ Documentation site for [Velocity](https://github.com/southwellmedia/velocity), b
 | Section | Description |
 |---------|-------------|
 | **Getting Started** | Installation, prerequisites, project structure, scripts, AI coding agents and the agent-ready check |
-| **Velocity Premium** | What Premium includes, getting access, starting a site from a template, the templates, the Premium Kit and keeping it updated |
-| **Components** | 70 components: 41 UI, 10 patterns, 15 sections, breadcrumbs, 2 layout and 1 hero |
+| **Velocity UI** | The components installed into any Astro site with `npx @velocity-astro/ui`, and Velocity UI Pro |
+| **Velocity Premium** | What Premium includes, getting access, starting a site from a template, the templates on Velocity CMS, the Premium Kit and keeping it updated |
+| **Components** | 87 components: 56 UI, 12 patterns, 15 sections, breadcrumbs, 2 layout and 1 hero |
 | **Design System** | Three-tier token architecture, colors, dark mode, Tailwind utilities |
 | **Customization** | Brand colors, themes, adding components/routes/collections |
 | **Configuration** | Site config, environment variables, routing |
@@ -32,9 +33,9 @@ Documentation site for [Velocity](https://github.com/southwellmedia/velocity), b
 | **Layouts** | Base, Page, Blog, and Landing layouts |
 | **SEO** | Meta tags, OG images, structured data, sitemap |
 | **CLI** | create-velocity-astro usage, flags, i18n |
-| **Velocity CMS** | The open source CMS: install, content types, showing content, sections, forms, CRM, people, plugins, known limits |
+| **Velocity CMS** | The open source CMS: install and deploy (Cloudflare Workers in one command), content types, showing content, sections, forms, CRM, people, plugins, AI agents, known limits |
 | **API** | Contact and newsletter endpoints |
-| **Deployment** | Vercel, Netlify, Cloudflare Pages |
+| **Deployment** | Vercel, Netlify, Cloudflare Workers, Node |
 | **Reference** | Changelog, quick reference |
 | **Upgrade Guides** | Step-by-step migration between releases |
 

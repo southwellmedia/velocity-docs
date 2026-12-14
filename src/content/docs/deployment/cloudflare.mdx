@@ -12,15 +12,15 @@ Cloudflare is opt-in, because its adapter pulls in the `workerd` runtime and mos
 ## Setup
 
 <Steps>
-1. **Install the adapter**
+1. **Install the adapter and Wrangler**
 
    ```bash
    pnpm add @astrojs/cloudflare
+   pnpm add -D wrangler
    ```
 
-2. **Finish the Worker setup**
-
-   Follow [Astro's Cloudflare guide](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) for the Worker entrypoint. Velocity's `wrangler.toml` already has an `[assets]` block that serves the prerendered site.
+2. **Name the Worker** in `wrangler.toml`. Velocity's `wrangler.toml` already has an `[assets]` block that serves
+   the prerendered site.
 
 3. **Build**
 
@@ -30,17 +30,24 @@ Cloudflare is opt-in, because its adapter pulls in the `workerd` runtime and mos
    DEPLOY_TARGET=cloudflare pnpm build
    ```
 
+   Pages are built in Node and served as static files; only the form Actions run as a Worker.
+
 4. **Deploy**
 
    ```bash
-   pnpm add -g wrangler
-   wrangler login
-   wrangler deploy
+   pnpm wrangler deploy
    ```
+
+   The first time, Wrangler opens a browser window to sign you in to Cloudflare.
 </Steps>
 
 <Aside type="caution">
   If the adapter isn't installed, the build stops with a message telling you to run `pnpm add @astrojs/cloudflare`.
+</Aside>
+
+<Aside type="tip" title="A site with Velocity CMS">
+A site on [Velocity CMS](/cms/) deploys to Workers with one command instead, which also makes its database and
+storage: `npx velocity-cms deploy cloudflare`. See [Deploy on Cloudflare Workers](/cms/install/#deploy-on-cloudflare-workers).
 </Aside>
 
 ## Why an Adapter Is Needed

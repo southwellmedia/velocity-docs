@@ -194,6 +194,51 @@ there yet. Try it on a site you can afford to set up twice.
 With the Cloudflare adapter the CMS is a Worker. The content lives in a D1 database and uploads in an R2 bucket,
 both reached by binding, so there is no address and no key to keep.
 
+### In one command
+
+From the site's own folder:
+
+```sh
+npx velocity-cms deploy cloudflare you@example.com "Your Name"
+```
+
+It does the whole setup, and deploys again when run again:
+
+<Steps>
+
+1. Signs you in to Cloudflare through Wrangler, if you are not yet: a browser window asks you to press **Allow**.
+2. Installs the Cloudflare adapter and Wrangler, if the site lacks them.
+3. Makes the D1 database and the R2 bucket, and fills in `wrangler.jsonc` (bindings and `vars`). A Velocity
+   site's `wrangler.toml` is moved to `wrangler.jsonc` with the same settings.
+4. Makes the site's secret and keeps it in `.env.cloudflare`, out of git. Keep a copy.
+5. Builds for Workers and deploys. The first time, it reads the Worker's `workers.dev` address from the deploy and
+   builds once more with it.
+6. Puts the starting content in the empty database: a Premium template's `cms/seed.db`, or the site's own `seed`
+   script, as the starter has.
+7. Makes you the owner and prints a link that signs you in at `/admin`.
+
+</Steps>
+
+| Option | What it does |
+|---|---|
+| `--name <worker>` | The Worker's name. Without it, the Worker is named after the site. |
+| `--url https://your-domain` | The site's address, once a domain is on the Worker (Workers & Pages, your Worker, **Settings**, **Domains & Routes**). |
+| `--content <file>` | The database to start from, in place of `cms/seed.db`. |
+
+`npx velocity-cms link you@example.com --cloudflare` prints a new sign-in link for the deployed site.
+
+The command builds with `DEPLOY_TARGET=cloudflare`, which is how Velocity and the starter pick the Cloudflare
+adapter in their Astro config; Cloudflare's own builds (`WORKERS_CI`) choose it by themselves. A site whose config
+names only another adapter needs `npx astro add cloudflare` first. If R2 is not on yet for your Cloudflare account,
+the command says so: turn on **R2 Object Storage** in the dashboard (the free tier is enough) and run it again.
+
+<Aside type="tip" title="Upgrading from 0.1.0-beta.36">
+Run the command again on a site deployed with `0.1.0-beta.36`. Since `0.1.0-beta.37` it takes `not_found_handling`
+out of the Wrangler config's `assets`, which made Cloudflare answer the sign-in link with "Page not found".
+</Aside>
+
+### By hand
+
 <Steps>
 
 1. Use the Cloudflare adapter: `npx astro add cloudflare`.
@@ -205,12 +250,14 @@ both reached by binding, so there is no address and no key to keep.
    ```
 
    ```jsonc
-   // wrangler.jsonc
+   // wrangler.jsonc. No "main": `astro build` writes the Worker and the config Wrangler deploys from.
    {
+     "name": "my-site",
      "compatibility_date": "2026-11-01",
      "compatibility_flags": ["nodejs_compat"],
      "d1_databases": [{ "binding": "DB", "database_name": "my-site", "database_id": "<the id d1 create printed>" }],
-     "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "my-site-media" }]
+     "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "my-site-media" }],
+     "vars": { "VELOCITY_CMS_DATABASE_URL": "d1:DB", "VELOCITY_CMS_R2_BUCKET": "MEDIA", "VELOCITY_CMS_ORIGIN": "https://example.com" }
    }
    ```
 
@@ -234,16 +281,22 @@ both reached by binding, so there is no address and no key to keep.
    });
    ```
 
-5. For the deployed Worker, set the secret with `npx wrangler secret put VELOCITY_CMS_SECRET`, and put
-   `VELOCITY_CMS_ORIGIN`, `VELOCITY_CMS_DATABASE_URL` and `VELOCITY_CMS_R2_BUCKET` under `vars` in the Wrangler
-   config. Then deploy.
+5. Set the secret with `npx wrangler secret put VELOCITY_CMS_SECRET`. Then build and deploy from the site's own
+   folder: `astro build`, then `npx wrangler deploy`.
+6. Put the starting content in. D1 takes no file and no statement over 100 KB, so a database is loaded row by row,
+   with every value bound, into one that must be empty:
+
+   ```sh
+   npx velocity-cms load cms/seed.db
+   ```
 
 </Steps>
 
-The commands work as they do elsewhere. `owner`, `link`, `token` and a seed script reach the D1 database through
-Wrangler, which the site installs. That is the local database `astro dev` and `wrangler dev` use. To reach the
-real one, mark the binding `"remote": true` in the Wrangler config, in an environment of its own if you like
-(`CLOUDFLARE_ENV` names it).
+The commands work as they do elsewhere. `owner`, `link`, `token`, `load` and a seed script reach the D1 database
+through Wrangler, which the site installs. That is the local database `astro dev` and `wrangler dev` use. To reach
+the real one, mark the binding `"remote": true` in the Wrangler config, in an environment of its own if you like
+(`CLOUDFLARE_ENV` names it), or name a config that does with `VELOCITY_CMS_WRANGLER_CONFIG`, as
+`deploy cloudflare` writes in `.wrangler/`.
 
 Three things differ from a server:
 
@@ -255,9 +308,42 @@ Three things differ from a server:
   `cloudflare({ prerenderEnvironment: 'node' })`, so that it is built in Node.
 
 <Aside>
-Node on a server and Vercel are the hosts the CMS has been run on. Cloudflare Workers is experimental. Netlify is
-untried.
+Node on a server and Vercel are tried. Cloudflare Workers is experimental. Netlify is untried.
 </Aside>
+
+## A public demo
+
+A site can let anyone try its editor without an invitation, as the
+[Premium demos](https://deployvelocity.com/cms/demo/) do. Name the person the demo shares with
+`VELOCITY_CMS_DEMO_VISITOR` (an email) on a site that runs one site, never on a server that runs many. They are
+signed in as a demo visitor: they may be an owner and open every screen, while the CMS refuses, with a message
+that says so, whatever would reach past the demo or take it from its owners: sending email, saving a key or
+password (the site's or a plugin's), the keys and limits that guard forms, where uploads are kept, inviting,
+changing or removing people, making or taking away access tokens, connecting apps, and changing the shared
+account's own name or address. They see everyone else by name and not by email. On such a site no plugin puts a
+verification code or analytics id in a page, no redirect leads off the site and plugins send nothing to an address
+someone typed.
+
+The editor can show the demo's visitor a strip across the top, with what they are trying, the way back to the
+site and up to four links of the site's own:
+
+```js
+// astro.config.mjs
+velocityCms({
+  demoBar: {
+    label: 'Real Estate template',
+    links: [
+      { label: 'About this template', href: '/template/' },
+      { label: 'Buy it', href: 'https://example.com/buy', primary: true },
+    ],
+  },
+});
+```
+
+A link is a path of the site or an `https` address, and a wrong one stops the build with what to change. One may be
+`primary`, in the brand's colour; `secondary` ones are left out on a phone. The visitor can hide the strip for the
+tab. Nobody else ever sees it, and a site that is no demo never sends it to the editor. It came in
+`0.1.0-beta.38`.
 
 ## A timer, if you want one
 

@@ -1,0 +1,65 @@
+---
+title: "Upgrade: v2.7 to v2.11"
+description: Upgrade a Velocity 2.7 project to 2.11, with Astro 7.5, site hooks, 17 new components and builds on Cloudflare Workers
+sidebar:
+  order: 10
+  badge:
+    text: Latest
+    variant: note
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+This guide takes a project from any **2.7.x** release to **Velocity 2.11.0**. Nothing in your pages has to change;
+a few releases have something to check, listed below. Coming from 2.6 or earlier? Read [v2.5 to v2.7](/upgrade-guides/v2-5-to-v2-7/)
+first; the upgrade itself goes straight to 2.11.0.
+
+## What's new
+
+| Release | What it brings |
+|---|---|
+| **2.7.4** | Builds and deploys on Cloudflare Workers: pages are built in Node, only the form Actions run as a Worker |
+| **2.8.0** | Site hooks (`src/config/hooks.ts`) and `X-Frame-Options: SAMEORIGIN` |
+| **2.9.0** | Astro 7.5 and its adapters |
+| **2.10.0** | 15 new components, every icon from Lucide, the components installable into any Astro site as [Velocity UI](/ui/) |
+| **2.10.1** | Hover cards and tooltips work on touch screens |
+| **2.11.0** | Sections take your own cards; `Honeypot`, `FieldError` and `AccordionItem` |
+
+See the [changelog](/reference/changelog/) for everything.
+
+<Aside type="caution" title="Before you start">
+  Commit your work, so you can review the upgrade as a diff.
+</Aside>
+
+## Run the upgrade
+
+```bash
+npm create velocity-astro@latest upgrade
+```
+
+## After the upgrade
+
+1. **On Cloudflare (2.7.4):** `integrations/deploy-target.mjs` now asks the Cloudflare adapter to build
+   prerendered pages in Node. It needs `@astrojs/cloudflare` 14 or later. Nothing needs doing on other hosts.
+2. **If you edited Velocity's own files (2.8.0)** to change the favicon, `<html>` attributes, page titles,
+   translations or where blog posts come from, move that change into `src/config/hooks.ts`, which upgrades never
+   replace. `BaseLayout`, `SEO.astro`, `src/i18n/index.ts`, the RSS feed and share images now ask these hooks.
+   With none set, every page is exactly as before.
+3. **On Vercel (2.9.0):** `@astrojs/vercel` 12 runs functions on Node.js 26 when the build runs on Node.js 26. An
+   open `engines.node` range such as `>=22` can cause that. To stay on Node.js 24, set
+   `"engines": { "node": "24.x" }` in `package.json`.
+4. **`FormField` (2.10.0)** is yours, in `src/components/patterns/`, so the upgrade doesn't replace it. If your
+   copy uses `slot="input"` with an id, the label isn't linked to the field. Velocity's new version takes
+   `for="<field id>"`: copy it from a new project if you want the fix.
+
+Breadcrumbs, the theme toggle and blog posts now use the new Breadcrumb, ThemeToggle and Prose components, and look
+the same. New UI strings in `ui.ts` (`a11y.*`, `form.noResults` and `form.showOptions`) follow your translations if
+you override them.
+
+## Verify
+
+```bash
+npm install
+npm run validate
+npm run build && npm run test:e2e
+```
