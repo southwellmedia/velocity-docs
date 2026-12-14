@@ -71,66 +71,91 @@ The list comes from `scaffold.components.alwaysInclude` in `velocity-manifest.js
 
 ## Component Categories
 
-### UI Components (33)
+### UI Components (56)
 
 | Component | Subcategory | Description |
-|-----------|-------------|-------------|
-| `Button` | form | Actions with variants (primary, secondary, outline, ghost) |
-| `Input` | form | Text input with label, hint, error states |
-| `Textarea` | form | Multi-line text input |
-| `Select` | form | Dropdown selection |
-| `Checkbox` | form | Checkbox with label |
-| `Radio` | form | Radio button selection |
-| `Switch` | form | Toggle switch input |
-| `Card` | data-display | Content container with structured layouts |
-| `Badge` | data-display | Status labels and tags |
-| `Avatar` | data-display | User profile images |
-| `AvatarGroup` | data-display | Grouped avatar display |
-| `Table` | data-display | Data table with styling |
-| `Pagination` | data-display | Page navigation controls |
-| `Progress` | data-display | Progress bar indicator |
-| `Skeleton` | data-display | Loading placeholders |
-| `GoogleMap` | data-display | Embedded map |
-| `Alert` | feedback | Contextual feedback messages |
-| `Toast` | feedback | Temporary notification messages |
-| `Tooltip` | feedback | Hover tooltips |
-| `Dialog` | overlay | Modal dialogs |
-| `Dropdown` | overlay | Dropdown menus |
-| `Tabs` | overlay | Horizontal tab navigation |
-| `VerticalTabs` | overlay | Vertical tab navigation |
-| `Accordion` | overlay | Collapsible content sections |
-| `ConsentBanner` | overlay | Cookie consent banner |
-| `Separator` | layout | Visual divider between sections |
-| `Icon` | primitives | SVG icon component |
-| `CodeBlock` | content | Syntax-highlighted code |
-| `Logo` | marketing | Brand logo with variants |
-| `CTA` | marketing | Call-to-action sections |
-| `NpmCopyButton` | marketing | NPM install command copier |
-| `SocialProof` | marketing | Testimonial cards |
-| `TerminalDemo` | marketing | Animated terminal demo |
+|---|---|---|
+| `Button` | form | Button or button-styled link with variants (brand, primary, secondary, outline, ghost, link, destructive), sizes, loading state and optional leading/trailing icons |
+| `Input` | form | Text input with built-in label, hint, error message and optional leading/trailing icons |
+| `Textarea` | form | Multi-line text field with built-in label, hint and error message; grows with its content where supported (autoResize) |
+| `Select` | form | Native `<select>` built from an options array, with label, placeholder, hint and error |
+| `Checkbox` | form | Native checkbox with label, optional description and error message |
+| `Radio` | form | Single native radio input with label and description; give a group the same name |
+| `Switch` | form | Accessible on/off toggle (a checkbox with role="switch") with label and description |
+| `ToggleGroup` | form | A segmented control (one choice from a few, e.g |
+| `Card` | data-display | Surface container with variants and padding; becomes a block link when given href |
+| `Badge` | data-display | Small inline label for status, tags or counts, with semantic color variants, a pill style and a pulsing dot |
+| `Avatar` | data-display | Circular user image that falls back to initials (from fallback or alt) when there is no src |
+| `AvatarGroup` | data-display | Overlapping stack of Avatars that collapses extras into a "+N" count |
+| `Table` | data-display | Responsive data table rendered from columns and rows arrays, with hover, striped and compact options, a caption for screen readers, row headers and icon cells |
+| `Pagination` | data-display | Page navigation (`<nav>`) with previous/next links and a window of numbered pages built from baseUrl |
+| `Progress` | data-display | Progress bar with semantic color variants and optional percentage label; omit value for an indeterminate bar |
+| `Skeleton` | data-display | Animated placeholder block, circle or text line for content that is still loading |
+| `Carousel` | data-display | A sideways-scrolling row of slides on CSS scroll snap (swipe, trackpad, keyboard) with previous / next buttons, a marker per position and a screen-reader status line; 1-4 slides in view |
+| `Alert` | feedback | Inline message box (info, success, warning, error) with an icon, optional title and dismiss button |
+| `Toast` | feedback | React toast notifications: ToastProvider renders the stack and useToast() returns toast()/dismiss() |
+| `Tooltip` | feedback | Text tooltip shown on hover and focus around a trigger passed in the default slot |
+| `Spinner` | feedback | A loading spinner that inherits the text colour, with a screen-reader label; stops with reduced motion |
+| `Dialog` | overlay | Modal on the native `<dialog>` (showModal): focus containment, Escape, backdrop click and focus return come from the browser |
+| `Sheet` | overlay | A panel that slides in and out from the left, right or bottom (filters, cart, menu), on the native `<dialog>`: focus stays inside, Escape or a backdrop click closes it |
+| `Dropdown` | overlay | Menu of links (with icons, separators and disabled items) opened from a trigger slot |
+| `Popover` | overlay | A small panel anchored to its button (details, a few actions), on the native popover attribute: Escape and outside clicks close it with no script; CSS anchor positioning keeps it beside the button |
+| `Tabs` | overlay | Horizontal tabs with keyboard navigation; panels are children marked data-tab-content="`<tab id>`" |
+| `VerticalTabs` | overlay | Side-list tabs with optional descriptions and icons that turn into a dropdown or bottom sheet on mobile; panels use data-tab-content |
+| `Accordion` | overlay | Collapsible sections built on native `<details>/<summary>` (works without JS), with an exclusive single-open mode |
+| `Separator` | layout | Horizontal or vertical divider line, optionally with a centered label |
+| `Icon` | primitives | Inline SVG icon: any Lucide icon by its kebab-case name (lucide.dev/icons), drawn at build time, plus a few brand marks, sized by preset |
+| `CodeBlock` | content | Static code display with a window header, optional filename, line numbers and a copy button |
+| `Kbd` | content | A keyboard key, or a combination such as ⌘ K from a keys array |
+| `Logo` | marketing | The site's logo, rendered inline from the SVGs in src/assets/branding/ (logomark or full), with light/dark versions |
+| `CTA` | marketing | Closing call-to-action band centered, with logo, heading, description and actions slots (each rendered only when filled) |
+| `NpmCopyButton` | marketing | Button that shows a shell command and copies it to the clipboard, with "copied" feedback |
+| `SocialProof` | marketing | Row of overlapping avatar circles (images or placeholders) next to a short trust line |
+| `TerminalDemo` | marketing | React island that animates a terminal replaying the create-velocity-astro CLI prompts |
+| `VideoEmbed` | marketing | A YouTube or Vimeo video that loads only on play: until then a poster and no third-party request or cookies (youtube-nocookie, Vimeo dnt) |
+| `AnnouncementBar` | marketing | A strip above the header for a launch or notice: message, optional link and close button; a dismissed bar stays closed per id |
+| `ConsentBanner` | overlay | Cookie consent banner and settings dialog with Google Consent Mode v2; renders only when PUBLIC_CONSENT_ENABLED is true |
+| `GoogleMap` | data-display | Consent-aware Google Maps embed by coordinates or address; shows a setup prompt without PUBLIC_GOOGLE_MAPS_API_KEY and a placeholder until consent |
+| `Breadcrumb` | navigation | Trail of links to the current page (aria-current="page"), chevron or slash separators, optional icons, and maxItems to fold a long middle into an ellipsis |
+| `NavigationMenu` | navigation | Main links where some open a panel of links with icons and descriptions (one or two columns, optional footer link) |
+| `ThemeToggle` | navigation | Light/dark switch that follows the site default until pressed, remembers the choice in localStorage and keeps every open tab in step |
+| `Label` | form | The label of a form control in the type every Velocity field uses, with a required asterisk hidden from screen readers |
+| `Slider` | form | Native range input with label, live value (prefix/suffix, also read to screen readers), marks under the track and a brand-coloured fill |
+| `Combobox` | form | Searchable select: type to narrow a long list, arrow keys and Enter to pick, Escape to close then clear |
+| `Toggle` | form | A button that stays pressed (aria-pressed), with icon, icon-only and outline variants; fires velocity:toggle and can send a value with a form while pressed |
+| `ButtonGroup` | form | Joins related buttons into one bar (horizontal or vertical): shared borders merge, inner corners square, role="group" with a label |
+| `InputGroup` | form | An input with fixed text (prefix/suffix, read by screen readers), a leading icon, or a button in its start/end slots, inside one border and focus ring |
+| `CheckboxGroup` | form | Several checkboxes under one question in a fieldset with a legend, in a list, a row or columns; required means at least one, enforced by the browser |
+| `AlertDialog` | overlay | Asks before something that cannot be undone: role="alertdialog", closed only by its buttons or Escape, Cancel focused first; confirms by closing with returnValue "confirm" or by posting to an action |
+| `HoverCard` | overlay | Preview card that opens while a link is hovered or focused (after a pause), stays while the pointer moves onto it, closes on Escape |
+| `ScrollArea` | layout | A box that scrolls on its own with thin themed scrollbars, CSS-only edge fades where more content waits, and keyboard scrolling (a focusable, labelled region) |
+| `AspectRatio` | layout | Keeps a box at a fixed shape (16/9, 1, 4/3…) at any width; images and videos inside are cropped to cover, and the page does not jump as they load |
+| `Prose` | content | Long-form text from Markdown, MDX or a CMS rich-text field in the theme type (display headings, brand links, tinted inline code, dark mode), in three sizes |
 
-### Pattern Components (10)
+### Pattern Components (12)
 
 | Component | Description |
-|-----------|-------------|
-| `ContactForm` | Contact form backed by an Astro Action |
-| `NewsletterForm` | Email subscription form backed by an Astro Action |
-| `FormField` | Reusable form field wrapper |
-| `SearchInput` | Search input with icon |
-| `PasswordInput` | Password input with visibility toggle |
-| `StatCard` | Statistics display card |
-| `EmptyState` | Empty state placeholder |
-| `Section` | Page section with standard spacing and width, an optional eyebrow, title and lead, and a tinted tone |
-| `PageHeader` | Opening band for inner pages, holding the page's only `<h1>` |
-| `MediaSlot` | Image from `src/assets/photos/` at a fixed aspect ratio, or a labelled placeholder until the photo exists |
+|---|---|
+| `ContactForm` | Complete contact form (name, email, subject, message) submitting to the `contact` Astro Action or an external endpoint, with localized labels, validation and status |
+| `NewsletterForm` | Inline email signup form submitting to the `newsletter` Astro Action or an external endpoint, with localized status messages |
+| `FormField` | Label, hint, error and required marker around a custom control passed in the input slot |
+| `FieldError` | The empty, hidden line a form's script fills with one field's error (found by data-error-for), for fields checked by your own script |
+| `Honeypot` | A hidden field bots fill in and people never see; drop any submission that has it filled |
+| `SearchInput` | Search field (type="search") built from Input with a leading search icon; used by the Pagefind search page |
+| `PasswordInput` | Password field built from Input with a show/hide toggle button |
+| `StatCard` | Metric card with label, value, optional icon and an up/down/neutral trend line |
+| `EmptyState` | Centered placeholder for empty lists or results: icon, title, description and an optional action button or slot |
+| `Section` | Page section with standard spacing and width, an optional eyebrow/title/lead heading block, action slot, and tone (default, secondary, invert, brand), width and pad |
+| `PageHeader` | Opening band for inner pages with eyebrow, title and lead; holds the page's only `<h1>` |
+| `MediaSlot` | Optimized image from src/assets/photos/`<photo>` (or an imported image or address) at a fixed aspect ratio, or a placeholder in a neutral, brand or muted tone until the photo exists; a theme restyles every placeholder through its classes |
 
 ### Hero Components (1)
 
 | Component | Description |
-|-----------|-------------|
-| `Hero` | Hero section with centered and split layouts |
+|---|---|
+| `Hero` | Page-opening hero section, centered or split, with badge, title, description, actions and aside slots plus optional grid and blob backgrounds |
 
-That's 44 optional components. With `Header` and `Footer` in `src/components/layout/`, which always stay, the registry lists 46. See the [component docs](/components/) for props and examples.
+That's 69 optional components. The registry lists 87 in all: the other 18 (the 15 page sections, `Header` and `Footer`, and `Breadcrumbs`) always stay. See the [component docs](/components/) for props and examples.
 
 ## Dependency Resolution
 

@@ -1,6 +1,6 @@
 ---
 title: UI Components Overview
-description: "Velocity's 41 Astro UI components, organized by subcategory: form, data display, feedback, overlay, layout, primitives, content and marketing"
+description: "Velocity's 56 Astro UI components, organized by subcategory: form, data display, feedback, overlay, layout, navigation, primitives, content and marketing"
 sidebar:
   order: 1
 ---
@@ -9,88 +9,108 @@ UI components are the building blocks of your interface. They're designed to be 
 
 ## Available Components
 
-Components are organized into subcategories under `src/components/ui/`.
+The 56 UI components are organized into subcategories under `src/components/ui/`.
 
 ### Form (`ui/form/`)
 
 | Component | Purpose |
-|-----------|---------|
-| `Button` | Clickable actions with multiple variants |
-| `Input` | Text input with label, hint, and error states |
-| `Textarea` | Multi-line text input |
-| `Select` | Dropdown select menu |
-| `Checkbox` | Checkbox input with label |
-| `Radio` | Radio button for single selection |
-| `Switch` | Toggle switch input |
-| `ToggleGroup` | Segmented control built from native radio inputs |
+|---|---|
+| `Button` | Button or button-styled link with variants (brand, primary, secondary, outline, ghost, link, destructive), sizes, loading state and optional leading/trailing icons |
+| `Input` | Text input with built-in label, hint, error message and optional leading/trailing icons |
+| `Textarea` | Multi-line text field with built-in label, hint and error message; grows with its content where supported (autoResize) |
+| `Select` | Native `<select>` built from an options array, with label, placeholder, hint and error |
+| `Checkbox` | Native checkbox with label, optional description and error message |
+| `Radio` | Single native radio input with label and description; give a group the same name |
+| `Switch` | Accessible on/off toggle (a checkbox with role="switch") with label and description |
+| `ToggleGroup` | A segmented control (one choice from a few, e.g |
+| `Label` | The label of a form control in the type every Velocity field uses, with a required asterisk hidden from screen readers |
+| `Slider` | Native range input with label, live value (prefix/suffix, also read to screen readers), marks under the track and a brand-coloured fill |
+| `Combobox` | Searchable select: type to narrow a long list, arrow keys and Enter to pick, Escape to close then clear |
+| `Toggle` | A button that stays pressed (aria-pressed), with icon, icon-only and outline variants; fires velocity:toggle and can send a value with a form while pressed |
+| `ButtonGroup` | Joins related buttons into one bar (horizontal or vertical): shared borders merge, inner corners square, role="group" with a label |
+| `InputGroup` | An input with fixed text (prefix/suffix, read by screen readers), a leading icon, or a button in its start/end slots, inside one border and focus ring |
+| `CheckboxGroup` | Several checkboxes under one question in a fieldset with a legend, in a list, a row or columns; required means at least one, enforced by the browser |
 
 ### Data Display (`ui/data-display/`)
 
 | Component | Purpose |
-|-----------|---------|
-| `Card` | Container with structured content |
-| `Badge` | Status labels and tags |
-| `Avatar` | User profile images |
-| `AvatarGroup` | Grouped avatar display |
-| `Table` | Data table with styling |
-| `Pagination` | Page navigation controls |
-| `Progress` | Progress bar indicator |
-| `Skeleton` | Loading placeholders |
-| `GoogleMap` | Consent-aware embedded map |
-| `Carousel` | Sideways-scrolling row of slides on CSS scroll snap |
+|---|---|
+| `Card` | Surface container with variants and padding; becomes a block link when given href |
+| `Badge` | Small inline label for status, tags or counts, with semantic color variants, a pill style and a pulsing dot |
+| `Avatar` | Circular user image that falls back to initials (from fallback or alt) when there is no src |
+| `AvatarGroup` | Overlapping stack of Avatars that collapses extras into a "+N" count |
+| `Table` | Responsive data table rendered from columns and rows arrays, with hover, striped and compact options, a caption for screen readers, row headers and icon cells |
+| `Pagination` | Page navigation (`<nav>`) with previous/next links and a window of numbered pages built from baseUrl |
+| `Progress` | Progress bar with semantic color variants and optional percentage label; omit value for an indeterminate bar |
+| `Skeleton` | Animated placeholder block, circle or text line for content that is still loading |
+| `Carousel` | A sideways-scrolling row of slides on CSS scroll snap (swipe, trackpad, keyboard) with previous / next buttons, a marker per position and a screen-reader status line; 1-4 slides in view |
+| `GoogleMap` | Consent-aware Google Maps embed by coordinates or address; shows a setup prompt without PUBLIC_GOOGLE_MAPS_API_KEY and a placeholder until consent |
 
 ### Feedback (`ui/feedback/`)
 
 | Component | Purpose |
-|-----------|---------|
-| `Alert` | Contextual feedback messages |
-| `Toast` | Temporary notification messages |
-| `Tooltip` | Hover tooltips |
-| `Spinner` | Loading spinner with a screen-reader label |
+|---|---|
+| `Alert` | Inline message box (info, success, warning, error) with an icon, optional title and dismiss button |
+| `Toast` | React toast notifications: ToastProvider renders the stack and useToast() returns toast()/dismiss() |
+| `Tooltip` | Text tooltip shown on hover and focus around a trigger passed in the default slot |
+| `Spinner` | A loading spinner that inherits the text colour, with a screen-reader label; stops with reduced motion |
 
 ### Overlay (`ui/overlay/`)
 
 | Component | Purpose |
-|-----------|---------|
-| `Dialog` | Modal dialogs |
-| `Dropdown` | Dropdown menus |
-| `Tabs` | Horizontal tab navigation |
-| `VerticalTabs` | Vertical tab navigation |
-| `Accordion` | Collapsible content sections |
-| `ConsentBanner` | Cookie consent banner |
-| `Sheet` | Panel that slides in from the left, right or bottom |
-| `Popover` | Small panel anchored to its button |
+|---|---|
+| `Dialog` | Modal on the native `<dialog>` (showModal): focus containment, Escape, backdrop click and focus return come from the browser |
+| `Sheet` | A panel that slides in and out from the left, right or bottom (filters, cart, menu), on the native `<dialog>`: focus stays inside, Escape or a backdrop click closes it |
+| `Dropdown` | Menu of links (with icons, separators and disabled items) opened from a trigger slot |
+| `Popover` | A small panel anchored to its button (details, a few actions), on the native popover attribute: Escape and outside clicks close it with no script; CSS anchor positioning keeps it beside the button |
+| `Tabs` | Horizontal tabs with keyboard navigation; panels are children marked data-tab-content="`<tab id>`" |
+| `VerticalTabs` | Side-list tabs with optional descriptions and icons that turn into a dropdown or bottom sheet on mobile; panels use data-tab-content |
+| `Accordion` | Collapsible sections built on native `<details>/<summary>` (works without JS), with an exclusive single-open mode |
+| `ConsentBanner` | Cookie consent banner and settings dialog with Google Consent Mode v2; renders only when PUBLIC_CONSENT_ENABLED is true |
+| `AlertDialog` | Asks before something that cannot be undone: role="alertdialog", closed only by its buttons or Escape, Cancel focused first; confirms by closing with returnValue "confirm" or by posting to an action |
+| `HoverCard` | Preview card that opens while a link is hovered or focused (after a pause), stays while the pointer moves onto it, closes on Escape |
 
 ### Layout (`ui/layout/`)
 
 | Component | Purpose |
-|-----------|---------|
-| `Separator` | Visual divider between sections |
+|---|---|
+| `Separator` | Horizontal or vertical divider line, optionally with a centered label |
+| `ScrollArea` | A box that scrolls on its own with thin themed scrollbars, CSS-only edge fades where more content waits, and keyboard scrolling (a focusable, labelled region) |
+| `AspectRatio` | Keeps a box at a fixed shape (16/9, 1, 4/3…) at any width; images and videos inside are cropped to cover, and the page does not jump as they load |
+
+### Navigation (`ui/navigation/`)
+
+| Component | Purpose |
+|---|---|
+| `Breadcrumb` | Trail of links to the current page (aria-current="page"), chevron or slash separators, optional icons, and maxItems to fold a long middle into an ellipsis |
+| `NavigationMenu` | Main links where some open a panel of links with icons and descriptions (one or two columns, optional footer link) |
+| `ThemeToggle` | Light/dark switch that follows the site default until pressed, remembers the choice in localStorage and keeps every open tab in step |
 
 ### Primitives (`ui/primitives/`)
 
 | Component | Purpose |
-|-----------|---------|
-| `Icon` | SVG icon component |
+|---|---|
+| `Icon` | Inline SVG icon: any Lucide icon by its kebab-case name (lucide.dev/icons), drawn at build time, plus a few brand marks, sized by preset |
 
 ### Content (`ui/content/`)
 
 | Component | Purpose |
-|-----------|---------|
-| `CodeBlock` | Syntax-highlighted code |
-| `Kbd` | A keyboard key or key combination |
+|---|---|
+| `CodeBlock` | Static code display with a window header, optional filename, line numbers and a copy button |
+| `Kbd` | A keyboard key, or a combination such as ⌘ K from a keys array |
+| `Prose` | Long-form text from Markdown, MDX or a CMS rich-text field in the theme type (display headings, brand links, tinted inline code, dark mode), in three sizes |
 
 ### Marketing (`ui/marketing/`)
 
 | Component | Purpose |
-|-----------|---------|
-| `Logo` | Brand logo with variants |
-| `CTA` | Call-to-action sections |
-| `NpmCopyButton` | NPM install command copier |
-| `SocialProof` | Testimonial cards |
-| `TerminalDemo` | Animated terminal demo |
-| `VideoEmbed` | YouTube or Vimeo video that loads only on play |
-| `AnnouncementBar` | Strip above the header for a launch or notice |
+|---|---|
+| `Logo` | The site's logo, rendered inline from the SVGs in src/assets/branding/ (logomark or full), with light/dark versions |
+| `CTA` | Closing call-to-action band centered, with logo, heading, description and actions slots (each rendered only when filled) |
+| `NpmCopyButton` | Button that shows a shell command and copies it to the clipboard, with "copied" feedback |
+| `SocialProof` | Row of overlapping avatar circles (images or placeholders) next to a short trust line |
+| `TerminalDemo` | React island that animates a terminal replaying the create-velocity-astro CLI prompts |
+| `VideoEmbed` | A YouTube or Vimeo video that loads only on play: until then a poster and no third-party request or cookies (youtube-nocookie, Vimeo dnt) |
+| `AnnouncementBar` | A strip above the header for a launch or notice: message, optional link and close button; a dismissed bar stays closed per id |
 
 ## Common Props
 
