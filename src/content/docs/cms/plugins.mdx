@@ -19,6 +19,7 @@ All seven are off until an owner activates them.
 |---|---|
 | **SEO** | A title and description per entry, a check of each entry, whether a page is listed by search engines, the site's share image, and its Google Search Console and Bing codes. With Google connected under Analytics, how each page does in Google Search, tips, and the pages worth working on: see below. |
 | **Analytics** | The Google Analytics measurement ID, the Tag Manager container and cookie consent, for every page at once with no deploy. The site's layout writes its tags with the ids `pageHead` hands it. Connected to Google, it also shows visitors and search traffic from Google Analytics and Search Console on Home and in an Analytics screen: see below. |
+| **Sales** | The orders people pay for on a payment provider's checkout (Polar first): revenue, orders, top products and customers on a Sales screen and on Home, buyers in Contacts with what they bought, and each sale sent to Google Analytics as a purchase: see below. |
 | **Redirects** | Old addresses and where their pages are now. A move takes over only an address that has no page. |
 | **Webhooks** | Posts what happens (a form sent, a contact or deal changed, a page published) to addresses an owner lists, signed when a signing secret is saved. |
 | **Mailchimp** *(experimental)* | Adds whoever sends a form to an audience. |
@@ -121,8 +122,8 @@ with the address to paste in step 5.
    app: it is your own, so press **Advanced**, then **Go to** your app's name.
 
 Back in the editor, choose the **Analytics property** and the **Search Console site** from the lists. Either may
-be left out. An owner can change them, change the OAuth client or disconnect Google from the **Connection** card at
-the foot of the Analytics screen.
+be left out. An owner can change them, change the OAuth client or disconnect Google later from **Plugins →
+Analytics → Settings**, where the **Google connection** shows at the top.
 
 <Aside type="tip">
 If a part says an API "is not switched on", step 2 was missed for it: enable it, wait a minute and press
@@ -130,6 +131,66 @@ If a part says an API "is not switched on", step 2 was missed for it: enable it,
 Google Analytics (**Admin → Property access management**, Viewer is enough) or to the site in Search Console
 (**Settings → Users and permissions**).
 </Aside>
+
+## Sales
+
+When buyers pay on a payment provider's own checkout page, the site never sees the sale, and neither does Google
+Analytics. The **Sales** plugin hears of each order from the provider and keeps it. Polar is the first provider. The
+plugin is off until an owner switches it on, so a site that sells nothing never sees it.
+
+With it on:
+
+- **Sales, in the sidebar under Home:** revenue, orders, average order and refunds for 7, 28 or 90 days, each
+  against the period before, a chart of revenue by day, top products, the latest orders, and the customers who
+  bought each product. A card on Home shows the same in brief.
+- **Contacts:** each buyer becomes a contact, found by email or made, with each purchase and refund on their
+  timeline and a **Purchases** card with what they spent and the products they own. Their newest open deal is
+  marked won. Both can be switched off in the plugin's settings.
+- **Google Analytics:** each paid order becomes a `purchase`, with its revenue, tax, coupon and product, and each
+  refund a `refund`, sent to the measurement ID saved in the Analytics plugin. This part is optional.
+
+The site keeps an order's products, amounts, time and which contact bought it, never the buyer's email or name
+beside it. Nothing about who bought is sent to Google. Forgetting a contact leaves their orders as sales by
+nobody. Agents that may read contacts get the figures with the `sales_report` tool.
+
+An owner sets it up once in **Plugins → Sales → Settings**, which shows the site's webhook address and how each
+part stands:
+
+1. **Add a webhook in Polar.** In Polar: **Settings → Webhooks → Add Endpoint**. Paste the address from the
+   settings as the URL, keep the format **Raw**, and tick **order.paid** and **order.refunded**.
+2. **Paste Polar's webhook secret** (it starts with `whsec_`) under **Webhook signing secret**, and save.
+3. **To send sales to Google Analytics** (optional), make a Measurement Protocol API secret: in Google Analytics,
+   **Admin → Data streams →** your site's stream **→ Measurement Protocol API secrets → Create**. Paste it under
+   **Google Analytics API secret**. The Analytics plugin must be on, with its measurement ID (`G-…`) saved.
+
+A notice is believed only when it is signed with that secret, and an order is kept and sent once, however often
+Polar repeats the notice. The settings say how many orders arrived and the last one, and name any problem, such
+as a notice signed with another secret.
+
+<Aside>
+Sales tracking used to be part of the Analytics plugin. A site that set it up there keeps working: the secrets
+move to Sales by themselves the first time the new version runs, Sales is switched on, and Polar's old address
+(`/api/cms/plugins/analytics/callbacks/sales/polar`) is still answered. A new webhook should use the address the
+Sales settings show.
+</Aside>
+
+### Crediting a sale to the visit
+
+So that Google knows which visit, ad and page led to a sale, the checkout link carries the visitor's Google
+Analytics ids. Load the CMS's checkout script on pages with buy buttons, once, in the layout:
+
+```astro
+---
+import { CHECKOUT_SCRIPT } from '@velocity-astro/cms-astro';
+---
+<script src={CHECKOUT_SCRIPT} defer></script>
+```
+
+As a visitor follows a link to Polar's checkout (`buy.polar.sh`), the script adds `reference_id` with their
+Google Analytics client and session ids, which Polar keeps on the order. A link to any other checkout can be
+marked `data-cms-checkout`. A route of your own that redirects to a checkout does the same with
+`checkoutLink(Astro.request, url)`. A visitor with no Google Analytics cookie (they said no, or block it)
+carries nothing, and their sale is still counted, for nobody.
 
 ## A plugin of your own
 
@@ -310,7 +371,15 @@ export default function publishLog({ React, ui, client, register }) {
   register.screen({ id: 'overview', label: 'Analytics', place: 'main', icon: 'chart-line', Component: Overview });
   register.homeCard({ id: 'top-pages', size: 'half', Component: TopPages });
   ```
-- `links.screen(id)` is the address of one of the plugin's own screens, and `links.entry(type, id)` an entry's.
+- `register.settingsPanel` draws a part of the plugin's own at the top of its settings window, above its fields,
+  while the plugin is on: the place for setup, a connection or a status, so its screens can stay about what it
+  shows. `register.contactPanel` adds a card to a contact. `settingsPanel` came after `0.1.0-beta.40`.
+
+  ```js
+  register.settingsPanel({ id: 'setup', Component: Setup });
+  ```
+- `links.screen(id)` is the address of one of the plugin's own screens, `links.entry(type, id)` an entry's,
+  `links.contact(id)` a contact's and `links.settings()` the plugin's settings.
 - A panel shows on every entry unless it says where. `types` names the content types it shows on, by key, and
   `pagesOnly: true` keeps it to entries that have a page of their own on the site (their type has an address
   pattern), so a menu or a page of the settings never gets it. Use `pagesOnly` for anything about a page, such as
