@@ -120,8 +120,10 @@ The CMS reads its settings from the environment, and from `.env` while you devel
 |---|---|
 | `VELOCITY_CMS_SECRET` | Required. At least 32 characters. Signs sessions and preview links and seals plugin secrets. `init` makes one. |
 | `VELOCITY_CMS_ORIGIN` | The site's address, such as `https://example.com`. Not needed when `site` is set in the Astro config. |
-| `VELOCITY_CMS_DATABASE_URL` | Where the database is. Left out, a file at `cms/data.db`. |
+| `VELOCITY_CMS_DATABASE_URL` | Where the database is: a file (`file:./cms/data.db`, the default), a hosted libSQL database (`libsql://…`), a D1 binding on Cloudflare Workers (`d1:DB`), or Postgres (`postgres://…`). |
 | `VELOCITY_CMS_DATABASE_TOKEN` | The token of a hosted libSQL database. |
+| `VELOCITY_CMS_DATABASE_SCHEMA` | Postgres only. The schema the CMS keeps its tables in. Left out, `velocity_cms`. |
+| `VELOCITY_CMS_DATABASE_POOL_SIZE` | Postgres only. How many connections one server keeps open. Left out, 5. |
 | `VELOCITY_CMS_RESEND_API_KEY`, `VELOCITY_CMS_EMAIL_FROM` | Send sign-in links and invitations through Resend. |
 | `VELOCITY_CMS_MEDIA_DIR` | A folder for uploaded images. |
 | `VELOCITY_CMS_S3_BUCKET`, `VELOCITY_CMS_S3_ENDPOINT`, `VELOCITY_CMS_S3_ACCESS_KEY_ID`, `VELOCITY_CMS_S3_SECRET_ACCESS_KEY` | A bucket for uploaded images. All four, or none. `VELOCITY_CMS_S3_REGION` is optional. |
@@ -160,14 +162,45 @@ Any machine that runs Node and keeps its disk.
 
 The database is the file `cms/data.db` and uploads go in `cms/media`, beside it. Back that folder up.
 
+## Use Postgres
+
+Set `VELOCITY_CMS_DATABASE_URL` to the database's address, such as
+`postgres://user:password@host:5432/database`. The CMS makes its tables the first time it starts, in a schema of
+their own (`velocity_cms`, or the one `VELOCITY_CMS_DATABASE_SCHEMA` names), so it can share a database with an app
+without touching that app's tables. Everything works as on SQLite: content, history, forms, contacts, deals,
+plugins, sign-in and search.
+
+- **Several servers at once.** Servers that start together take turns to bring the tables up to date, and two
+  saves of one entry at the same moment keep one and tell the other, as they do on SQLite.
+- **Serverless hosts.** Each server keeps up to five connections open (`VELOCITY_CMS_DATABASE_POOL_SIZE`). On a
+  host that starts many copies, such as Vercel, use your provider's pooled address (Neon's `-pooler` host,
+  Supabase's pooler on port 6543).
+- **Search** uses Postgres' own full-text search, with no extension to install.
+- **Not on Cloudflare Workers yet.** A Worker keeps no connection from one request to the next; use D1 there.
+
+### Move a site to Postgres
+
+Copy everything from the database a site has now into a new, empty Postgres database:
+
+```sh
+VELOCITY_CMS_DATABASE_URL=postgres://… npx velocity-cms load file:./cms/data.db
+```
+
+Content, history, forms, contacts, deals, people, plugins and settings come across, and search is rebuilt. The
+database copied from is only read, so the site keeps working on it until you change `VELOCITY_CMS_DATABASE_URL`.
+The same command copies the other way: give the Postgres address to `load` and point `VELOCITY_CMS_DATABASE_URL`
+at an empty SQLite or libSQL database. A libSQL database copied from takes its token from
+`VELOCITY_CMS_LOAD_FROM_TOKEN`.
+
 ## Deploy on Vercel
 
 A serverless host has no disk to keep, so the database and the uploads live elsewhere.
 
 <Steps>
 
-1. Create a libSQL database, for example on [Turso](https://turso.tech), and set `VELOCITY_CMS_DATABASE_URL` and
-   `VELOCITY_CMS_DATABASE_TOKEN` in the project's settings.
+1. Create a database and set it in the project's settings: a libSQL database, for example on
+   [Turso](https://turso.tech), with `VELOCITY_CMS_DATABASE_URL` and `VELOCITY_CMS_DATABASE_TOKEN`, or a Postgres
+   database (Neon, Supabase, RDS or your own) with `VELOCITY_CMS_DATABASE_URL=postgres://…`.
 2. Set `VELOCITY_CMS_SECRET`, and `site` in the Astro config (or `VELOCITY_CMS_ORIGIN`).
 3. Use the Vercel adapter in place of the Node one, and deploy.
 4. Make the owner from your own machine, with the same four variables in your shell or `.env`:
