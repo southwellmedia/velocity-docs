@@ -17,7 +17,8 @@ what is missing, so nobody finds out the hard way.
 
 ## Database and hosts
 
-- SQLite, libSQL and Cloudflare D1 only. No Postgres or MySQL.
+- SQLite, libSQL, Cloudflare D1 and Postgres. Postgres runs on a Node server and Vercel, not yet on Cloudflare
+  Workers. No MySQL.
 - Tried on Node on a server and on Vercel. Cloudflare Workers is experimental, set up and deployed with `npx velocity-cms deploy cloudflare`: it has run on a deployed Worker with D1, R2 and the Images binding, and email, passkeys and plugins that send out have not been tried there. Netlify is untried.
 - A site on a hosted database takes uploads only when an S3-compatible bucket is set up.
 - With the in-memory page cache, a site running several servers clears a published page on the server that took

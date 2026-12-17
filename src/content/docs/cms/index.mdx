@@ -40,7 +40,7 @@ email or saving a key.
 | **Working together** | Several people and agents on one entry at once: who is there and in which field, their saves in your form within seconds, and a question only when two changed the same field. See [Working together](/cms/working-together/). |
 | **Editor** | A home that says what is waiting, search with Ctrl or Command and K, light and dark, and a layout that fits a phone. |
 | **AI agents** | Rules and skills for coding agents, a `check` command, access tokens, content commands and an MCP server on every site that Claude and ChatGPT connect to by its address (OAuth), with tools that build pages from the template's own sections. See [Working with an AI agent](/cms/agents/). |
-| **Hosting** | Astro 7, built and tested on 7.5. Node on a server and Vercel, with a SQLite file or a hosted libSQL database. Cloudflare Workers with D1 and R2 is experimental, set up and deployed with one command: `npx velocity-cms deploy cloudflare`. See [Install](/cms/install/). |
+| **Hosting** | Astro 7, built and tested on 7.5. Node on a server and Vercel, with a SQLite file, a hosted libSQL database or Postgres. Cloudflare Workers with D1 and R2 is experimental, set up and deployed with one command: `npx velocity-cms deploy cloudflare`. See [Install](/cms/install/). |
 
 ## How it fits a site
 
@@ -50,8 +50,8 @@ email or saving a key.
   the design stay in your Astro components. See [Showing content](/cms/showing-content/).
 - **Pages are live.** A page that shows CMS content is rendered on a server and kept in a cache. A publish clears
   what changed. A fully static build is still an option.
-- **The database is a file.** SQLite on a server that keeps its disk, a hosted libSQL database such as Turso on
-  serverless hosts, or D1 on Cloudflare Workers.
+- **The database is yours.** SQLite on a server that keeps its disk, a hosted libSQL database such as Turso or
+  Postgres (Neon, Supabase, your own) on serverless hosts, or D1 on Cloudflare Workers.
 
 ## Velocity CMS and Velocity Premium
 
