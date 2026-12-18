@@ -290,6 +290,10 @@ out of the Wrangler config's `assets`, which made Cloudflare answer the sign-in 
    npx velocity-cms load cms/seed.db
    ```
 
+   `load` brings content only. It leaves out people and sign-in, contacts, deals, what visitors sent, likes,
+   plugins' own data and the site's settings, and says what it left out. Up to `0.1.0-beta.42` it copied every
+   table.
+
 </Steps>
 
 The commands work as they do elsewhere. `owner`, `link`, `token`, `load` and a seed script reach the D1 database

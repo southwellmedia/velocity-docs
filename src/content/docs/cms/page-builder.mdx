@@ -11,6 +11,14 @@ In the editor a page is a list of **sections**: a hero, some text, a grid of fea
 moves, hides and removes them, with the live page beside the form, and a click on a section of the page opens it in
 the form.
 
+The form shows one section at a time. Opening a section closes the one that was open, its heading stays at the top
+while its fields scroll, and it ends with where it is ("Section 3 of 9") and **Previous** and **Next** buttons, so
+an editor can work down the page without going back to the list. Sections are named by their own words, such as
+their heading, with their kind under them, so two of a kind are told apart. Beside the page, the form has two tabs:
+**Content**, the sections, and **Page settings**, the page's address, plugins' cards such as the search preview, and
+fields the content type puts beside the content. The settings tab says how many things there need fixing. This came
+after `0.1.0-beta.42`; before it, every section opened stayed open and the settings sat under the sections.
+
 A page is sections of **data**, never markup. A section says which **block** it is and holds that block's values.
 Your component draws it. So editors cannot break the design, and a redesign does not touch the content.
 

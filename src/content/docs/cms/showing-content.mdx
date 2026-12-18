@@ -55,7 +55,9 @@ if (cacheHint) Astro.cache.set(cacheHint);
 </ul>
 ```
 
-Only published entries are read.
+Only published entries are read. A live collection is kept for a few seconds and then read again, and kept apart
+for each site when one server runs several, so every running copy of a site shows a publish within seconds. Up to
+`0.1.0-beta.42` it was kept until that copy itself heard of a publish.
 
 <Aside type="caution">
 `src/live.config.ts` must not import anything that imports `astro:content` collections from `content.config.ts`.
