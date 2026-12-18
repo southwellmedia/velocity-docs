@@ -319,6 +319,9 @@ export default function publishLog({ React, ui, client, register }) {
   pattern), so a menu or a page of the settings never gets it. Use `pagesOnly` for anything about a page, such as
   how it reads in search results; the SEO plugin's search preview does. `pagesOnly` came after `0.1.0-beta.9`.
   Beside the page, panels are under the form's **Page settings** tab, which came after `0.1.0-beta.42`.
+  A panel that keeps values of its own can save with the page: it is given `onState`, and calls it with
+  `{ save, problems }`, so the page's **Save** button runs `save` and `problems` shows as a count on the panel's
+  tab. A panel that leaves `onState` out keeps a button of its own. `onState` came after `0.1.0-beta.42`.
 
   ```js
   register.entryPanel({ id: 'preview', title: 'Search preview', pagesOnly: true, Component: SearchPreview });
