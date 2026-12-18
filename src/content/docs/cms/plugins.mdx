@@ -172,7 +172,7 @@ cannot start is switched off and listed under Plugins with the reason. It never 
 
 | | |
 |---|---|
-| `cms.events.on(event, listener)` | Hear what happens: `entry.published`, `entry.saved`, `form.saved`, `submission.received`, `contact.saved`, `deal.saved`, `media.uploaded` and more. A listener that fails is caught and noted. The change it heard of stands. |
+| `cms.events.on(event, listener)` | Hear what happens: `entry.published`, `entry.saved`, `form.saved`, `submission.received`, `contact.saved`, `deal.saved`, `media.uploaded` and more. A listener that fails is caught and noted. The change it heard of stands. On most hosts a listener runs just after the request is answered (see [Work that reaches another service](#work-that-reaches-another-service)). |
 | `cms.checks.add('publish', check)` | A rule an entry must pass before it is published. It answers with what is wrong, by field key, and the editor shows each on its field. |
 | `cms.settings.get()` | What the owner set, by field key. |
 | `cms.secrets.get(key)` | A key or password the owner saved, or one the plugin kept itself. |
@@ -233,7 +233,10 @@ setup(cms) {
 }
 ```
 
-A piece of work is tried at once, again after a minute, then at longer waits for about a day. An owner sees each
+A piece of work is tried at once, again after a minute, then at longer waits for about a day. On Cloudflare
+Workers, Netlify, Vercel and a Node server, "at once" is just after the request is answered: a save, a publish or a
+form post answers first and the work goes on right after it, so nobody waits on the other service. Listeners from
+`cms.events.on` run then too. On any other host both run before the answer, as they did up to `0.1.0-beta.42`. An owner sees each
 piece under Plugins and can have a failed one tried again. A piece may run twice, so give the other side its id to
 tell.
 
@@ -315,6 +318,10 @@ export default function publishLog({ React, ui, client, register }) {
   `pagesOnly: true` keeps it to entries that have a page of their own on the site (their type has an address
   pattern), so a menu or a page of the settings never gets it. Use `pagesOnly` for anything about a page, such as
   how it reads in search results; the SEO plugin's search preview does. `pagesOnly` came after `0.1.0-beta.9`.
+  Beside the page, panels are under the form's **Page settings** tab, which came after `0.1.0-beta.42`.
+  A panel that keeps values of its own can save with the page: it is given `onState`, and calls it with
+  `{ save, problems }`, so the page's **Save** button runs `save` and `problems` shows as a count on the panel's
+  tab. A panel that leaves `onState` out keeps a button of its own. `onState` came after `0.1.0-beta.42`.
 
   ```js
   register.entryPanel({ id: 'preview', title: 'Search preview', pagesOnly: true, Component: SearchPreview });
